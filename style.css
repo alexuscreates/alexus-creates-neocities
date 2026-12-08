@@ -30,6 +30,25 @@ h2 {
   font-size: var(--size-window-title);
 }
 
+.button {
+  border: var(--border-thick) solid var(--border);
+  background-color: var(--panel);
+  padding: var(--space-1) var(--space-4);
+  font-family: var(--font-pixel);
+  color: var(--text-strong);
+  box-shadow: var(--shadow-button);
+  min-height: var(--touch-min);
+  cursor: pointer;
+}
+.button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--button-shadow);
+}
+.button:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
 .window {
   display: flex;
   flex-direction: column;
@@ -60,12 +79,57 @@ main,
 .sidebar__nav {
   overflow-y: auto;
 }
-.site-header__title-wrap,
-.sidebar__titlebar {
+
+section {
+  padding: var(--space-3) var(--space-5);
+}
+/* /////////////////////////////////////////////////// */
+/* header  */
+/* /////////////////////////////////////////////////// */
+
+/* shared titlebar: add class="titlebar" to any blue window title bar */
+.titlebar {
   font-family: var(--font-pixel);
   background-color: var(--titlebar);
   color: var(--titlebar-text);
   padding: var(--titlebar-padding);
+  display: block;
+}
+
+/* the outer box of a content window: holds .titlebar + .window-element as siblings */
+.window-frame {
+  background-color: var(--window-body);
+  border: var(--border-thin) outset var(--bevel-light);
+}
+
+/* window titles in main are h2s: keep them the same size and weight as before */
+.window-frame > .titlebar {
+  font-size: var(--size-body);
+  font-weight: 400;
+}
+
+.window-element {
+  color: var(--text);
+  font-size: var(--size-body);
+  min-height: var(--tile-height);
+  padding: var(--space-3) var(--space-4);
+}
+
+.underlined-link,
+.blog__post-title,
+.blog__more {
+  text-decoration: underline;
+  color: var(--link);
+}
+
+.underlined-link:hover,
+.underlined-link:focus-visible,
+.blog__post-title:hover,
+.blog__post-title:focus-visible,
+.blog__more:hover,
+.blog__more:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
 }
 
 .site-header__title-wrap {
@@ -87,7 +151,9 @@ main,
   font-size: var(--size-tile-label);
 }
 
-/* navbar */
+/* /////////////////////////////////////////////////// */
+/* nav  */
+/* /////////////////////////////////////////////////// */
 
 .nav {
   background-color: var(--chrome);
@@ -96,10 +162,10 @@ main,
 .nav__links {
   display: flex;
   list-style: none;
-  padding: var(--space-4);
+  padding: var(--space-2);
 }
 .nav__link {
-  padding: var(--space-5);
+  padding: var(--space-3);
   min-height: var(--touch-min);
   display: flex;
   align-items: center;
@@ -114,7 +180,9 @@ main,
   color: var(--link-hover-text);
 }
 
-/* sidebar */
+/* /////////////////////////////////////////////////// */
+/* sidebar  */
+/* /////////////////////////////////////////////////// */
 
 .sidebar__nav {
   padding: var(--space-4);
@@ -154,7 +222,7 @@ main,
   text-align: center;
   gap: var(--space-4);
   background-color: var(--window-body);
-  padding: var(--space-7) var(--space-10);
+  padding: var(--space-4) var(--space-7);
   font-size: var(--size-tile-label);
   border: var(--border-thin) outset var(--bevel-light);
 }
@@ -194,12 +262,193 @@ main,
   background-color: var(--blinkie-pink);
 }
 
-/* palette strip */
+/* main content */
+.main-content {
+  flex: 1;
+}
+
+/* /////////////////////////////////////////////////// */
+/* hero  */
+/* /////////////////////////////////////////////////// */
+
+.hero {
+  position: relative; /* the clouds and stars are positioned against this box */
+}
+.hero__heading {
+  text-align: center;
+}
+.hero__title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: var(--size-site-title);
+  text-shadow: var(--shadow-title);
+  position: relative; /* keeps the title above the clouds */
+}
+.hero__tagline {
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-md);
+  position: relative;
+}
+
+.hero__cloud {
+  position: absolute;
+}
+.hero__cloud--left {
+  left: 2%;
+  top: 6px;
+}
+.hero__cloud--right {
+  right: 3%;
+  top: 18px;
+}
+.hero__star {
+  position: absolute;
+  animation: twinkle 2s steps(2) infinite;
+}
+.hero__star--1 {
+  left: 30%;
+  top: 8px;
+}
+.hero__star--2 {
+  left: 68%;
+  top: 30px;
+  animation-duration: 2.6s;
+}
+.hero__star--3 {
+  left: 12%;
+  top: 80px;
+  animation-duration: 3s;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.hero__music-player {
+  padding-block: var(--space-6);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.hero__grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.hero__grid-item-row h3 {
+  font-size: var(--size-body);
+}
+
+.hero__grid-content h3 {
+  margin-bottom: var(--space-4);
+}
+.hero__grid-content p {
+  line-height: var(--line-body);
+}
+
+.hero__grid-item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__grid-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* /////////////////////////////////////////////////// */
+/* blog  */
+/* /////////////////////////////////////////////////// */
+
+.blog__list {
+  list-style: none;
+}
+.blog__list-item {
+  display: flex;
+  gap: var(--space-5);
+  flex-direction: column;
+  padding-block: var(--space-3);
+}
+
+.blog__list-top,
+.blog__list-bottom {
+  display: flex;
+  gap: var(--space-3);
+}
+.blog__list-top {
+  align-items: center;
+}
+
+.blog__date {
+  font-family: var(--font-screen);
+  font-size: var(--size-window-title);
+}
+
+.blog__tag {
+  border: var(--border-thick) solid var(--border);
+  background-color: var(--panel);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--size-body);
+}
+.blog__post-title,
+.blog__more {
+  font-size: var(--size-window-title);
+}
+.blog__more {
+  display: inline-block;
+}
+.blog__list-bottom p {
+  padding-bottom: var(--space-4);
+}
+
+.blog__list-bottom {
+  flex-direction: column;
+
+  border-bottom: var(--border-thick) dotted var(--border);
+}
+
+/* /////////////////////////////////////////////////// */
+/* snippets  */
+/* /////////////////////////////////////////////////// */
+
+.snippets__label {
+  font-size: var(--size-window-title);
+}
+
+.snippets__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.snippets__button {
+  border: var(--border-thick) solid var(--border);
+  background-color: var(--panel);
+  padding: var(--space-1) var(--space-4);
+  font-family: var(--font-pixel);
+  color: var(--text-strong);
+  box-shadow: var(--shadow-button);
+}
+/* /////////////////////////////////////////////////// */
+/* palette  */
+/* /////////////////////////////////////////////////// */
+
 .palette-strip {
   display: flex;
   justify-content: space-between;
   padding: var(--space-4);
   background-color: var(--chrome);
+  border: var(--border-thin) outset var(--bevel-light);
 }
 
 .palette-strip__wrapper {
@@ -247,6 +496,10 @@ main,
   border: var(--border-thin) outset var(--bevel-light);
 }
 
+/* /////////////////////////////////////////////////// */
+/* footer  */
+/* /////////////////////////////////////////////////// */
+
 .site-footer {
   display: flex;
   background-color: var(--chrome);
@@ -260,7 +513,10 @@ main,
 .site-footer__item:first-child {
   flex: 1;
 }
-/* main content */
-.main-content {
-  flex: 1;
+
+/* required by your accessibility rules: stop the twinkle for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero__star {
+    animation: none;
+  }
 }

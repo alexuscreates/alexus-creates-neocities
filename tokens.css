@@ -86,8 +86,8 @@
     1.611rem + 1.944vw,
     2.875rem
   ); /* 32px → 46px */
-  --size-window-title: 0.9375rem; /* 15px */
-  --size-body: 0.875rem; /* 14px */
+  --size-window-title: 1.25rem; /* 20px */
+  --size-body: 1rem; /* 16px */
   --size-code: 0.875rem; /* 14px */
   --size-tile-label: 0.75rem; /* 12px */
   --line-body: 1.5; /* unitless on purpose: scales with each element's font size */
@@ -109,19 +109,17 @@
   --tile-icon: 1.375rem; /* 22px: sidebar tile icon */
 
   /* ---------- space (padding, margin, gap) ---------- */
-  --space-1: 0.125rem; /*  2px */
-  --space-2: 0.25rem; /*  4px */
-  --space-3: 0.375rem; /*  6px */
-  --space-4: 0.5rem; /*  8px */
-  --space-5: 0.625rem; /* 10px */
-  --space-6: 0.75rem; /* 12px */
-  --space-7: 1rem; /* 16px */
-  --space-8: 1.5rem; /* 24px */
-  --space-9: 2rem; /* 32px */
-  --space-10: 3rem; /* 48px */
+
+  --space-1: 0.25rem; /*  4px */
+  --space-2: 0.5rem; /*  8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
 
   /* spec-specific spacing */
-  --titlebar-padding: 0.1875rem; /* 3px 8px: window title bars */
+  --titlebar-padding: 0.1875rem; /* 3px on all sides: window title bars */
 
   /* ---------- kept in px on purpose ----------
      Borders, bevels, hard shadows and the button press are the
