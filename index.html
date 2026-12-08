@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>alexus creates</title>
-    <meta name="description" content="" />
+    <meta
+      name="description"
+      content="alexus creates: a hand-coded blog of web design and development notes, code snippets, tutorials, videos and music."
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +32,7 @@
                 fill="#ffffff"
               ></path>
             </svg>
-            <span class="site-header__titlebar">alexus-creates-blog.html</span>
+            <span class="site-header__title">alexus-creates-blog.html</span>
           </div>
           <div class="site-header__icons">
             <span class="site-header__icon">_</span>
@@ -397,24 +400,24 @@
               </div>
               <div class="hero__grid-item window-frame">
                 <h2 class="titlebar hero__titlebar">learning-now.exe</h2>
-                <div class="hero__grid-rows window-element">
+                <dl class="hero__grid-rows window-element">
                   <div class="hero__grid-item-row">
-                    <h3>studying:</h3>
-                    <p>UI/UX Design</p>
+                    <dt>studying:</dt>
+                    <dd>UI/UX Design</dd>
                   </div>
                   <div class="hero__grid-item-row">
-                    <h3>practicing:</h3>
-                    <p>vanilla JS and GSAP</p>
+                    <dt>practicing:</dt>
+                    <dd>vanilla JS and GSAP</dd>
                   </div>
                   <div class="hero__grid-item-row">
-                    <h3>building:</h3>
-                    <p>interaction and animation components</p>
+                    <dt>building:</dt>
+                    <dd>interaction and animation components</dd>
                   </div>
                   <div class="hero__grid-item-row">
-                    <h3>next up:</h3>
-                    <p>React, Typescript, Next JS</p>
+                    <dt>next up:</dt>
+                    <dd>React, Typescript, Next JS</dd>
                   </div>
-                </div>
+                </dl>
               </div>
             </div>
           </section>
@@ -426,49 +429,55 @@
                 <ul class="blog__list">
                   <li class="blog__list-item">
                     <div class="blog__list-top">
-                      <time class="blog__date" datetime="2026-12-07">12.07.2026</time>
+                      <time class="blog__date" datetime="2026-12-07"
+                        >12.07.2026</time
+                    >
                       <span class="blog__tag">TAG</span>
                     </div>
                     <div class="blog__list-bottom">
                       <a href="blog.html" class="blog__post-title"
                         >[Post One Title]</a
-                      >
+                    >
                       <p>
-                        Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                        Reiciendis autem distinctio dolore corporis incidunt! Fuga
-                        id mollitia inventore ab alias?
+                        Lorem ipsum dolor sit, amet consectetur adipisicing
+                        elit. Reiciendis autem distinctio dolore corporis
+                        incidunt! Fuga id mollitia inventore ab alias?
                       </p>
                     </div>
                   </li>
                   <li class="blog__list-item">
                     <div class="blog__list-top">
-                      <time class="blog__date" datetime="2026-12-07">12.07.2026</time>
+                      <time class="blog__date" datetime="2026-12-07"
+                        >12.07.2026</time
+                    >
                       <span class="blog__tag">TAG</span>
                     </div>
                     <div class="blog__list-bottom">
                       <a href="blog.html" class="blog__post-title"
                         >[Post One Title]</a
-                      >
+                    >
                       <p>
-                        Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                        Reiciendis autem distinctio dolore corporis incidunt! Fuga
-                        id mollitia inventore ab alias?
+                        Lorem ipsum dolor sit, amet consectetur adipisicing
+                        elit. Reiciendis autem distinctio dolore corporis
+                        incidunt! Fuga id mollitia inventore ab alias?
                       </p>
                     </div>
                   </li>
                   <li class="blog__list-item">
                     <div class="blog__list-top">
-                      <time class="blog__date" datetime="2026-12-07">12.07.2026</time>
+                      <time class="blog__date" datetime="2026-12-07"
+                        >12.07.2026</time
+                    >
                       <span class="blog__tag">TAG</span>
                     </div>
                     <div class="blog__list-bottom">
                       <a href="blog.html" class="blog__post-title"
                         >[Post One Title]</a
-                      >
+                    >
                       <p>
-                        Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                        Reiciendis autem distinctio dolore corporis incidunt! Fuga
-                        id mollitia inventore ab alias?
+                        Lorem ipsum dolor sit, amet consectetur adipisicing
+                        elit. Reiciendis autem distinctio dolore corporis
+                        incidunt! Fuga id mollitia inventore ab alias?
                       </p>
                     </div>
                   </li>
@@ -481,27 +490,160 @@
             <div class="snippets__wrapper window-frame">
               <h2 class="titlebar snippets__titlebar">snippets.css</h2>
               <div class="snippets__body window-element">
-                <h3 class="snippets__label">Hero Transition</h3>
-                <button type="button" class="button snippets__button">copy</button>
+                <div class="snippets__header">
+                  <h3 class="snippets__label">Hero Transition</h3>
+                </div>
+                <p class="snippets__purpose">
+                  Fades and slides a hero title in on page load.
+                </p>
+
+                <pre
+                  class="snippets__code"
+                  tabindex="0"
+                ><code id="snippet-hero"><span class="c-comment">/* fade + slide the hero in */</span>
+<span class="c-selector">.hero__title</span> {
+  <span class="c-property">animation</span>: rise 0.6s ease-out both;
+}
+
+<span class="c-selector">@keyframes rise</span> {
+  <span class="c-property">from</span> { opacity: 0; transform: translateY(12px); }
+}</code></pre>
+
+                <p class="snippets__status" aria-live="polite"></p>
+
+                <div class="snippets__cta">
+                  <button
+                    type="button"
+                    class="button"
+                    data-copy="snippet-hero"
+                  >
+                    copy
+                  </button>
+                  <a href="blog.html" class="blog__more">more snippets →</a>
+                </div>
               </div>
             </div>
           </section>
           <section class="tutorials">
             <div class="tutorials__wrapper window-frame">
               <h2 class="titlebar tutorials__titlebar">tutorials.txt</h2>
-              <div class="tutorials__body window-element"></div>
+              <div class="tutorials__body window-element">
+                <ul class="tutorials__list">
+                  <li class="tutorials__list-item">
+                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                      >[HTML tutorial]</a
+                    >
+                    <p>[beginner, 25 minutes]</p>
+                  </li>
+                  <li class="tutorials__list-item">
+                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                      >[CSS tutorial]</a
+                    >
+                    <p>[beginner, 10 minutes]</p>
+                  </li>
+                  <li class="tutorials__list-item">
+                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                      >[Javascript tutorial]</a
+                    >
+                    <p>[intermediate, 45 minutes]</p>
+                  </li>
+                  <li class="tutorials__list-item">
+                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                      >[Javascript tutorial]</a
+                    >
+                    <p>[intermediate, 30 minutes]</p>
+                  </li>
+                </ul>
+              </div>
             </div>
           </section>
           <section class="videos">
             <div class="videos__wrapper window-frame">
               <h2 class="titlebar videos__titlebar">videos.mov</h2>
-              <div class="videos__body window-element"></div>
+              <div class="videos__body window-element">
+                <div class="videos__grid">
+                  <a href="videos.html" class="videos__grid-item">
+                    <div class="videos__grid-frame" aria-hidden="true"></div>
+                    <span class="videos__title">[Name of Video]</span>
+                  </a>
+                  <a href="videos.html" class="videos__grid-item">
+                    <div class="videos__grid-frame" aria-hidden="true"></div>
+                    <span class="videos__title">[Name of Video]</span>
+                  </a>
+                  <a href="videos.html" class="videos__grid-item">
+                    <div class="videos__grid-frame" aria-hidden="true"></div>
+                    <span class="videos__title">[Name of Video]</span>
+                  </a>
+                  <a href="videos.html" class="videos__grid-item">
+                    <div class="videos__grid-frame" aria-hidden="true"></div>
+                    <span class="videos__title">[Name of Video]</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </section>
           <section class="guestbook">
             <div class="guestbook__wrapper window-frame">
               <h2 class="titlebar guestbook__titlebar">guestbook.exe</h2>
-              <div class="guestbook__body window-element"></div>
+              <div class="guestbook__body window-element">
+                <p class="guestbook__intro">
+                  say hi, leave a note, or tell me what you're building ♥
+                </p>
+
+                <!-- <form class="guestbook__form" id="guestbook-form">
+                  <div class="guestbook__field">
+                    <label class="guestbook__label" for="gb-name">name</label>
+                    <input
+                      class="guestbook__input"
+                      id="gb-name"
+                      name="name"
+                      type="text"
+                      maxlength="40"
+                      autocomplete="off"
+                      required
+                    />
+                  </div>
+
+                  <div class="guestbook__field">
+                    <label class="guestbook__label" for="gb-message"
+                    >message</label
+                    >
+                    <textarea
+                      class="guestbook__input guestbook__textarea"
+                      id="gb-message"
+                      name="message"
+                      rows="3"
+                      maxlength="500"
+                      required
+                    ></textarea>
+                  </div>
+
+                 
+                  <div class="guestbook__trap" aria-hidden="true">
+                    <label for="gb-website">leave this empty</label>
+                    <input
+                      id="gb-website"
+                      name="website"
+                      type="text"
+                      tabindex="-1"
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <button type="submit" class="button guestbook__button">
+                    send it ♥
+                  </button>
+                  <p class="guestbook__status" aria-live="polite"></p>
+                </form> -->
+
+                <h3 class="guestbook__heading">recent signatures</h3>
+                <ol class="guestbook__entries" id="guestbook-entries">
+                  <!-- entries are added here by script.js -->
+                </ol>
+                <p class="guestbook__empty" id="guestbook-empty">
+                  coming soon!
+                </p>
+              </div>
             </div>
           </section>
         </main>
@@ -607,12 +749,12 @@
           <p class="site-footer__help">For help, click any link.</p>
         </div>
         <div class="site-footer__item">
-          <time datetime="2026-12-07">Last updated [December 07, 2026]</time>
+          <time datetime="2026-12-07">Last updated December 07, 2026</time>
         </div>
         <div class="site-footer__item">
           <small>© 2026 alexus creates</small>
           <a href="https://github.com/alexuscreates">github</a>
-          <a href="#">top</a>
+          <a href="index.html">top</a>
         </div>
       </footer>
     </div>
