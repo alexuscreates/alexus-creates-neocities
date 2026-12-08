@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# design tool export (kept locally, not part of the site)
+design.html
+vendor/
+
+# local notes / scratch
+*.local
+*.log
