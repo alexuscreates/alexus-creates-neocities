@@ -45,6 +45,23 @@ h2 {
   font-size: var(--size-window-title);
 }
 
+/* custom pixel cursors */
+body {
+  cursor:
+    url("img/cursors/paint-pot.png") 29 27,
+    auto;
+}
+
+a,
+button,
+label,
+summary,
+.palette-strip__grid {
+  cursor:
+    url("img/cursors/eyedropper.png") 5 27,
+    pointer;
+}
+
 .button {
   border: var(--border-thick) solid var(--border);
   background-color: var(--panel);
@@ -388,10 +405,6 @@ textarea {
   }
 }
 
-.hero__music-player {
-  padding-block: var(--space-6);
-}
-
 .hero__grid {
   display: grid;
   gap: var(--space-2);
@@ -509,7 +522,9 @@ textarea {
   width: 100%;
 }
 
-.snippets__code {
+/* code-block is its own block so every page can show code the same way:
+   home, snippets and buttons all use it */
+.code-block {
   width: 100%;
   background-color: var(--code-bg);
   color: var(--code-text);
@@ -523,22 +538,23 @@ textarea {
   overflow-x: auto;
   tab-size: 2;
 }
-.snippets__code:focus-visible {
+.code-block:focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 2px;
 }
 
-.c-comment {
+.code-block__comment {
   color: var(--code-comment);
 }
-.c-selector {
+.code-block__selector {
   color: var(--code-selector);
 }
-.c-property {
+.code-block__property {
   color: var(--code-property);
 }
 
-.snippets__status {
+/* the "copied!" message under a code block. script.js finds it by this class */
+.copy-status {
   font-family: var(--font-screen);
   font-size: var(--size-screen-sm);
   color: var(--text-strong);
@@ -704,6 +720,221 @@ textarea {
   height: var(--space-4);
 }
 /* /////////////////////////////////////////////////// */
+/* music player  */
+/* /////////////////////////////////////////////////// */
+/* /////////////////////////////////////////////////// */
+/* music bar (music.exe taskbar player)                */
+/* /////////////////////////////////////////////////// */
+
+.music-bar {
+  display: flex;
+  flex-wrap: wrap; /* wraps onto 2 rows on small screens */
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--chrome);
+  border: var(--border-thin) outset var(--bevel-light);
+}
+
+.music-bar__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-pixel);
+  background-color: var(--titlebar);
+  color: var(--titlebar-text);
+  border: var(--border-thin) outset var(--bevel-light);
+}
+
+.music-bar__cd {
+  flex: none;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: 50%;
+  border: var(--border-thin) solid var(--text);
+  /* rings from the middle out: hole, hub, then 3 colour bands */
+  background: radial-gradient(
+    circle,
+    var(--chrome) 0 3px,
+    var(--text) 3px 5px,
+    var(--canvas-sky-2) 5px 10px,
+    var(--blinkie-blue) 10px 14px,
+    var(--panel) 14px
+  );
+}
+
+/* the dark "screen" with the song name */
+.music-bar__screen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-min);
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--code-bg);
+  border: var(--border-thin) inset var(--bevel-light);
+  font-family: var(--font-screen);
+}
+
+.music-bar__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1;
+}
+
+.music-bar__status {
+  color: var(--code-comment);
+}
+
+.music-bar__title {
+  max-width: 12rem;
+  color: var(--code-text);
+  font-size: var(--size-screen-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* long titles end in "..." */
+}
+
+/* equaliser: bars only move while a song plays */
+.music-bar__eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 22px;
+}
+
+.music-bar__eq-bar {
+  width: 4px;
+  height: var(--h);
+  background-color: var(--player-frame);
+  transform: scaleY(0.3);
+  transform-origin: bottom;
+}
+
+.music-bar--playing .music-bar__eq-bar {
+  animation: eq-bounce 0.8s steps(4) infinite alternate;
+  animation-delay: var(--delay);
+}
+
+@keyframes eq-bounce {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* bevel buttons */
+.music-bar__controls {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.music-bar__button {
+  display: grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  background-color: var(--window-body);
+  border: var(--border-thin) outset var(--bevel-light);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.music-bar__button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.music-bar__button:hover {
+  background-color: var(--panel);
+}
+
+.music-bar__button:active,
+.music-bar__button[aria-pressed="true"],
+.music-bar--playing [data-music="play"] {
+  border-style: inset; /* looks pushed in */
+  background-color: var(--panel);
+}
+
+.music-bar__button:focus-visible,
+.music-bar__seek:focus-visible {
+  outline: var(--border-thick) dashed var(--link-hover-bg);
+  outline-offset: 2px;
+}
+
+/* swap icons with the state classes script.js adds */
+.music-bar__icon--pause,
+.music-bar__icon--muted,
+.music-bar--playing .music-bar__icon--play,
+.music-bar--muted .music-bar__icon--sound {
+  display: none;
+}
+
+.music-bar--playing .music-bar__icon--pause,
+.music-bar--muted .music-bar__icon--muted {
+  display: block;
+}
+
+.music-bar__heart-fill {
+  fill: var(--window-body);
+}
+
+[aria-pressed="true"] .music-bar__heart-fill {
+  fill: var(--link-hover-bg);
+}
+
+/* seek bar */
+.music-bar__seek-row {
+  flex: 1;
+  min-width: 12rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+}
+
+.music-bar__seek {
+  --progress: 0%; /* script.js updates this */
+  flex: 1;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  border: var(--border-thin) inset var(--bevel-light);
+  /* layer 1: the two-tone pink fill, as wide as --progress
+     layer 2: the white track */
+  background:
+    linear-gradient(var(--panel) 0 40%, var(--link-hover-bg) 40%) 0 0 /
+      var(--progress) 100% no-repeat,
+    var(--bevel-light);
+  cursor: pointer;
+}
+
+/* the handle: Chrome/Safari and Firefox need their own rules */
+.music-bar__seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 20px;
+  background-color: var(--text);
+}
+
+.music-bar__seek::-moz-range-thumb {
+  width: 8px;
+  height: 20px;
+  background-color: var(--text);
+  border: 0;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-bar--playing .music-bar__eq-bar {
+    animation: none;
+  }
+}
+
+/* /////////////////////////////////////////////////// */
 /* palette  */
 /* /////////////////////////////////////////////////// */
 
@@ -810,5 +1041,529 @@ textarea {
   .hero__grid,
   .videos__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* /////////////////////////////////////////////////// */
+/* inner pages: shared pieces                          */
+/* /////////////////////////////////////////////////// */
+
+/* the hidden attribute normally means display: none, but any class that sets
+   display: flex or grid wins over it. this puts hidden back in charge so
+   the filter buttons in script.js can hide things. */
+[hidden] {
+  display: none !important;
+}
+
+/* the active page in the top nav and the sidebar. aria-current="page" tells
+   screen readers where you are, so I style the same attribute instead of
+   adding an extra class */
+.nav__link[aria-current="page"] {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+.sidebar__link[aria-current="page"] {
+  border-style: inset; /* looks pressed in, like a selected Paint tool */
+  background-color: var(--panel);
+  font-weight: 700;
+}
+
+/* page-layout: the grid each inner page sits on. the modifier picks the columns.
+   minmax(0, 1fr) instead of 1fr stops long words or code from stretching a column */
+.page-layout {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.page-layout--sidebar {
+  grid-template-columns: minmax(0, 1fr) 14rem;
+}
+
+.page-layout--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-layout--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page-layout--profile {
+  grid-template-columns: 14rem minmax(0, 1fr);
+}
+
+/* a column that stacks a few small windows */
+.page-layout__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* tag: the little pink label on posts, snippets and tutorials */
+.tag {
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  line-height: 1;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--panel);
+  border: var(--border-thin) solid var(--border);
+  color: var(--text-strong);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+/* text links used inside windows */
+.text-link {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+/* /////////////////////////////////////////////////// */
+/* filter (filter.exe)                                 */
+/* /////////////////////////////////////////////////// */
+
+.filter__body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter__button {
+  min-height: var(--touch-min);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+  background-color: var(--panel);
+  border: var(--border-thin) solid var(--border);
+}
+
+/* aria-pressed is how a toggle button says "I'm switched on", so the
+   style follows the same attribute script.js changes */
+.filter__button[aria-pressed="true"] {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+.filter__button:focus-visible {
+  outline: var(--border-thick) dashed var(--link);
+  outline-offset: 2px;
+}
+
+/* /////////////////////////////////////////////////// */
+/* link-list: a list of links with a note under each   */
+/* used on blog, resources, links and tutorials        */
+/* /////////////////////////////////////////////////// */
+
+.link-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.link-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link-list__link {
+  width: fit-content; /* the hover colour only covers the words */
+  font-weight: 700;
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.link-list__link:hover,
+.link-list__link:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+.link-list__url {
+  overflow-wrap: anywhere; /* long web addresses wrap instead of spilling out */
+  font-family: var(--font-screen);
+  font-size: 1.125rem;
+  color: var(--text-strong);
+}
+
+.link-list__note {
+  font-size: 0.875rem;
+  line-height: var(--line-body);
+}
+
+/* /////////////////////////////////////////////////// */
+/* posts (blog page)                                   */
+/* /////////////////////////////////////////////////// */
+
+.posts__month {
+  font-family: var(--font-pixel);
+  font-size: var(--size-body);
+  color: var(--heading-accent);
+  padding-top: var(--space-3);
+}
+
+.posts__list {
+  list-style: none;
+}
+
+.posts__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-thin) dotted var(--border);
+}
+
+.posts__date {
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+}
+
+.posts__title {
+  width: fit-content;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.posts__title:hover,
+.posts__title:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+.posts__summary {
+  font-size: 0.9375rem;
+  line-height: var(--line-body);
+}
+
+/* /////////////////////////////////////////////////// */
+/* snippets page                                       */
+/* /////////////////////////////////////////////////// */
+
+.snippets__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.snippets__purpose {
+  line-height: var(--line-body);
+}
+
+/* /////////////////////////////////////////////////// */
+/* start-here + tutorials page                         */
+/* /////////////////////////////////////////////////// */
+
+.start-here__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.start-here__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background-color: var(--window-body);
+  border: var(--border-thin) inset var(--bevel-light);
+}
+
+.start-here__number {
+  font-family: var(--font-pixel);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--link-hover-bg);
+}
+
+.start-here__text {
+  font-size: 0.875rem;
+  line-height: var(--line-body);
+}
+
+.tutorials__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-thin) dotted var(--border);
+}
+
+/* the title takes the free space so the level and time line up on the right */
+.tutorials__title {
+  flex: 1 1 14rem;
+}
+
+.tutorials__time {
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+}
+
+.tutorials__summary {
+  flex-basis: 100%; /* forces the summary onto its own line */
+  font-size: 0.9375rem;
+  line-height: var(--line-body);
+}
+
+.needs__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  font-size: 0.9375rem;
+  line-height: var(--line-body);
+}
+
+.needs__more {
+  margin-top: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+/* /////////////////////////////////////////////////// */
+/* resources page                                      */
+/* /////////////////////////////////////////////////// */
+
+/* the last window links out to other pages, so I tint it to look different */
+.more-links__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background-color: var(--bevel-light);
+}
+
+/* /////////////////////////////////////////////////// */
+/* badge: my 88x31 button, and the link-me window      */
+/* /////////////////////////////////////////////////// */
+
+/* 88x31 is the classic size for old-web link buttons.
+   this is a CSS stand-in until I make a real button.gif */
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  background: linear-gradient(
+    var(--canvas-sky-1),
+    var(--canvas-sky-3) 60%,
+    var(--canvas-sky-4)
+  );
+  border: var(--border-thin) outset var(--bevel-light);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 1px 1px 0 var(--bevel-light);
+}
+
+.link-me__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.link-me__text {
+  flex: 1 1 15rem;
+  line-height: var(--line-body);
+}
+
+.link-me__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* /////////////////////////////////////////////////// */
+/* collection: buttons from other sites                */
+/* /////////////////////////////////////////////////// */
+
+.collection__intro {
+  margin-bottom: var(--space-3);
+  line-height: var(--line-body);
+}
+
+.collection__grid {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* an empty 88x31 slot. when I save a real button I swap the text for an <img> */
+.collection__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  font-family: var(--font-screen);
+  font-size: 1rem;
+  color: var(--text-strong);
+  background-color: var(--panel);
+  border: var(--border-thin) dashed var(--border);
+}
+
+.collection__link:hover,
+.collection__link:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+.how-to__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  font-size: 0.875rem;
+  line-height: var(--line-body);
+}
+
+.how-to__note {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  line-height: var(--line-body);
+}
+
+/* /////////////////////////////////////////////////// */
+/* about page                                          */
+/* /////////////////////////////////////////////////// */
+
+/* a square placeholder until I add a real photo */
+.photo__slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+  background-color: var(--panel);
+  border: var(--border-thin) inset var(--bevel-light);
+}
+
+.about-me__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  line-height: var(--line-body);
+}
+
+.about-me__heading {
+  color: var(--heading-accent);
+}
+
+/* facts: a description list (dl). each dt is a label, each dd is its answer */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.facts__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.facts__term {
+  font-weight: 700;
+}
+
+.say-hi__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* .button is a <button> style, so on a link I need flex to centre the text */
+.say-hi__button {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* /////////////////////////////////////////////////// */
+/* music page: tracklist                               */
+/* /////////////////////////////////////////////////// */
+
+.tracklist {
+  list-style: none;
+  counter-reset: track; /* CSS numbers the tracks for me */
+}
+
+.tracklist__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-thin) dotted var(--border);
+  counter-increment: track;
+}
+
+.tracklist__item::before {
+  content: counter(track, decimal-leading-zero);
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--link-hover-bg);
+}
+
+.tracklist__title {
+  flex: 1 1 12rem;
+  font-weight: 700;
+  color: var(--heading-accent);
+}
+
+.tracklist__length {
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+}
+
+.tracklist__note {
+  flex-basis: 100%;
+  font-size: 0.9375rem;
+  line-height: var(--line-body);
+}
+
+/* body text inside any inner-page window */
+.window-text {
+  line-height: var(--line-body);
+}
+
+/* phones: every inner-page grid becomes one column */
+@media (max-width: 768px) {
+  .page-layout--sidebar,
+  .page-layout--two,
+  .page-layout--three,
+  .page-layout--profile,
+  .snippets__grid,
+  .start-here__steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

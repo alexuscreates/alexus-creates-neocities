@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>alexus creates</title>
+    <title>about | alexus creates</title>
     <meta
       name="description"
-      content="alexus creates: a hand-coded blog of web design and development notes, code snippets, tutorials, videos and music."
+      content="about alexus: a design engineer in progress learning web design by building by hand."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -184,7 +184,7 @@
               <a href="index.html" class="nav__link">Home</a>
             </li>
             <li>
-              <a href="about.html" class="nav__link">About</a>
+              <a href="about.html" class="nav__link" aria-current="page">About</a>
             </li>
             <li>
               <a href="blog.html" class="nav__link">Blog</a>
@@ -194,7 +194,7 @@
               <a href="links.html" class="nav__link">Links</a>
             </li>
             <li>
-              <a href="guestbook.html" class="nav__link">Guestbook</a>
+              <a href="index.html#guestbook" class="nav__link">Guestbook</a>
             </li>
           </ul>
         </nav>
@@ -240,7 +240,7 @@
 
                 <span>blog</span></a
               >
-              <a href="about.html" class="sidebar__link">
+              <a href="about.html" class="sidebar__link" aria-current="page">
                 <svg
                   width="16"
                   height="16"
@@ -257,7 +257,7 @@
 
                 <span>about</span></a
               >
-              <a href="index.html" class="sidebar__link">
+              <a href="index.html#guestbook" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -434,7 +434,7 @@
                 under construction
               </span>
               <a
-                href="index.html"
+                href="index.html#guestbook"
                 class="sidebar__blinkie sidebar__blinkie-blue"
               >
                 sign my guestbook
@@ -458,81 +458,327 @@
           </div>
         </nav>
         <main class="main-content">
+          <!-- I reuse the hero block from the home page on every page.
+               only the heading and tagline change. -->
           <section class="hero">
-            <svg
-              class="hero__cloud hero__cloud--left"
-              width="120"
-              height="42"
-              viewBox="0 0 40 14"
-              aria-hidden="true"
-              shape-rendering="crispEdges"
-            >
-              <path
-                d="M6 8h28v2H6zM2 10h36v4H2zM10 5h10v3H10zM18 3h10v5H18zM24 6h8v2h-8z"
-                fill="#fff3d6"
-              />
-              <path d="M2 12h36v2H2z" fill="#ffb3d1" />
-            </svg>
-            <svg
-              class="hero__cloud hero__cloud--right"
-              width="90"
-              height="32"
-              viewBox="0 0 40 14"
-              aria-hidden="true"
-              shape-rendering="crispEdges"
-            >
-              <path
-                d="M6 8h28v2H6zM2 10h36v4H2zM10 5h10v3H10zM18 3h10v5H18zM24 6h8v2h-8z"
-                fill="#fff3d6"
-              />
-              <path d="M2 12h36v2H2z" fill="#ffb3d1" />
-            </svg>
+                      <svg
+                        class="hero__cloud hero__cloud--left"
+                        width="120"
+                        height="42"
+                        viewBox="0 0 40 14"
+                        aria-hidden="true"
+                        shape-rendering="crispEdges"
+                      >
+                        <path
+                          d="M6 8h28v2H6zM2 10h36v4H2zM10 5h10v3H10zM18 3h10v5H18zM24 6h8v2h-8z"
+                          fill="#fff3d6"
+                        />
+                        <path d="M2 12h36v2H2z" fill="#ffb3d1" />
+                      </svg>
+                      <svg
+                        class="hero__cloud hero__cloud--right"
+                        width="90"
+                        height="32"
+                        viewBox="0 0 40 14"
+                        aria-hidden="true"
+                        shape-rendering="crispEdges"
+                      >
+                        <path
+                          d="M6 8h28v2H6zM2 10h36v4H2zM10 5h10v3H10zM18 3h10v5H18zM24 6h8v2h-8z"
+                          fill="#fff3d6"
+                        />
+                        <path d="M2 12h36v2H2z" fill="#ffb3d1" />
+                      </svg>
 
-            <svg
-              class="hero__star hero__star--1"
-              width="18"
-              height="18"
-              viewBox="0 0 10 10"
-              aria-hidden="true"
-            >
-              <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
-            </svg>
-            <svg
-              class="hero__star hero__star--2"
-              width="12"
-              height="12"
-              viewBox="0 0 10 10"
-              aria-hidden="true"
-            >
-              <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
-            </svg>
-            <svg
-              class="hero__star hero__star--3"
-              width="14"
-              height="14"
-              viewBox="0 0 10 10"
-              aria-hidden="true"
-            >
-              <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
-            </svg>
+                      <svg
+                        class="hero__star hero__star--1"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 10 10"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+                      </svg>
+                      <svg
+                        class="hero__star hero__star--2"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 10 10"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+                      </svg>
+                      <svg
+                        class="hero__star hero__star--3"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 10 10"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+                      </svg>
             <div class="hero__heading">
-              <h1 class="hero__title">Alexus Creates</h1>
-              <p class="hero__tagline">
-                notes, snippets &amp; music from a design engineer in progress
-              </p>
+              <h1 class="hero__title">about</h1>
+              <p class="hero__tagline">the person behind the pink window</p>
             </div>
+          </section>
 
-            <div class="hero__grid">
-              <div class="hero__grid-item window-frame">
-                <h2 class="titlebar hero__titlebar">welcome.txt</h2>
+          <section class="page-layout page-layout--profile" aria-label="about me">
+            <div class="photo window-frame">
+              <h2 class="titlebar">me.bmp</h2>
+              <div class="photo__body window-element">
+                <!-- swap this for <img class="photo__image" src="img/me.jpg" alt="..."> when I have a photo -->
+                <div class="photo__slot">photo of me</div>
+              </div>
+            </div>
+            <div class="about-me window-frame">
+              <h2 class="titlebar">about-me.txt</h2>
+              <div class="about-me__body window-element">
+                <h3 class="about-me__heading">hi, I&#39;m alexus!</h3>
+                <p>I&#39;m a design engineer in progress. I study UI/UX design and I&#39;m teaching myself front-end development by building this site by hand, one window at a time.</p>
+                <p>I like interfaces that feel a little playful: pixel fonts, soft colours and tiny animations that make a click feel good. When I&#39;m not coding, I&#39;m making music, which you can hear on the <a class="text-link" href="music.html">music page</a>.</p>
+                <p>[a line about where you&#39;re from and what you&#39;re working toward]</p>
+              </div>
+            </div>
+          </section>
 
-                <div class="hero__grid-content window-element">
-                  <h3>Under Construction</h3>
-                </div>
+          <section class="page-layout page-layout--two" aria-label="what I am up to">
+            <div class="learning window-frame">
+              <h2 class="titlebar">learning-now.exe</h2>
+              <div class="learning__body window-element">
+                <dl class="facts" aria-label="what I am learning">
+                  <div class="facts__row">
+                    <dt class="facts__term">studying:</dt>
+                    <dd class="facts__detail">UI/UX design</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__term">practicing:</dt>
+                    <dd class="facts__detail">vanilla JS and GSAP</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__term">building:</dt>
+                    <dd class="facts__detail">interaction and animation components</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__term">next up:</dt>
+                    <dd class="facts__detail">React, TypeScript and Next.js</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <div class="this-site window-frame">
+              <h2 class="titlebar">this-site.txt</h2>
+              <div class="this-site__body window-element">
+                <dl class="facts" aria-label="about this site">
+                  <div class="facts__row">
+                    <dt class="facts__term">built with:</dt>
+                    <dd class="facts__detail">plain HTML, CSS and a little vanilla JS</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__term">hosted on:</dt>
+                    <dd class="facts__detail">Neocities</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__term">fonts:</dt>
+                    <dd class="facts__detail">Pixelify Sans and VT323</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt class="facts__term">started:</dt>
+                    <dd class="facts__detail"><time datetime="2026-11">november 2026</time></dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section class="say-hi-section" aria-label="say hi">
+            <div class="say-hi window-frame">
+              <h2 class="titlebar">say-hi.txt</h2>
+              <div class="say-hi__body window-element">
+                <a class="button say-hi__button" href="index.html#guestbook">sign my guestbook</a>
+                <a class="text-link" href="https://github.com/alexuscreates">find me on GitHub</a>
+                <a class="text-link" href="links.html">sites I love</a>
               </div>
             </div>
           </section>
         </main>
+      </div>
+
+      <!-- music.exe: the taskbar music player. songs are listed in script.js -->
+      <div class="music-bar">
+        <span class="music-bar__label">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path d="M3 0h5v1H4v5H3zM1 5h3v3H1z" fill="currentColor" />
+          </svg>
+          music.exe
+        </span>
+
+        <!-- still CD: it doesn't spin -->
+        <div class="music-bar__cd" aria-hidden="true"></div>
+
+        <div class="music-bar__screen">
+          <span class="music-bar__eq" aria-hidden="true">
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 12px; --delay: 0ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 20px; --delay: 130ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 9px; --delay: 260ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 17px; --delay: 390ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 13px; --delay: 520ms"
+            ></span>
+          </span>
+          <p class="music-bar__info" aria-live="polite">
+            <span class="music-bar__status">paused</span>
+            <span class="music-bar__title">[song title]</span>
+          </p>
+        </div>
+
+        <div class="music-bar__controls">
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="prev"
+            aria-label="previous song"
+          >
+            <svg
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M1 1h2v6H1zM6 1h1v6H6zM5 2h1v4H5zM4 3h1v2H4z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="play"
+            aria-label="play"
+          >
+            <svg
+              class="music-bar__icon--play"
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path d="M2 1h2v1h1v1h1v2H5v1H4v1H2z" fill="currentColor" />
+            </svg>
+            <svg
+              class="music-bar__icon--pause"
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path d="M1 1h2v6H1zM5 1h2v6H5z" fill="currentColor" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="next"
+            aria-label="next song"
+          >
+            <svg
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M5 1h2v6H5zM1 1h1v6H1zM2 2h1v4H2zM3 3h1v2H3z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="music-bar__seek-row">
+          <span class="music-bar__elapsed">0:00</span>
+          <input
+            class="music-bar__seek"
+            type="range"
+            min="0"
+            max="0"
+            step="1"
+            value="0"
+            aria-label="song position"
+          />
+          <span class="music-bar__length">0:00</span>
+        </div>
+
+        <button
+          type="button"
+          class="music-bar__button"
+          data-music="mute"
+          aria-label="mute"
+          aria-pressed="false"
+        >
+          <svg
+            class="music-bar__icon--sound"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 2h1v1H5zM6 3h1v2H6zM5 5h1v1H5z"
+              fill="currentColor"
+            />
+          </svg>
+          <svg
+            class="music-bar__icon--muted"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 3h1v1H5zM7 3h1v1H7zM6 4h1v1H6zM5 5h1v1H5zM7 5h1v1H7z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="music-bar__button"
+          data-music="like"
+          aria-label="like this song"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M1 1h2v1h2V1h2v1h1v3H7v1H6v1H5v1H3V7H2V6H1V5H0V2h1z"
+              fill="currentColor"
+            />
+            <path
+              class="music-bar__heart-fill"
+              d="M1 2h2v1h2V2h2v3H6v1H5v1H3V6H2V5H1z"
+            />
+          </svg>
+        </button>
+
+        <audio class="music-bar__audio" preload="metadata"></audio>
       </div>
 
       <div class="palette-strip">

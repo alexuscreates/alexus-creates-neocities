@@ -181,7 +181,9 @@
         <nav class="nav" aria-label="header navigation">
           <ul class="nav__links">
             <li>
-              <a href="index.html" class="nav__link">Home</a>
+              <a href="index.html" class="nav__link" aria-current="page"
+                >Home</a
+              >
             </li>
             <li>
               <a href="about.html" class="nav__link">About</a>
@@ -194,7 +196,7 @@
               <a href="links.html" class="nav__link">Links</a>
             </li>
             <li>
-              <a href="guestbook.html" class="nav__link">Guestbook</a>
+              <a href="index.html#guestbook" class="nav__link">Guestbook</a>
             </li>
           </ul>
         </nav>
@@ -206,7 +208,7 @@
               <h2 class="sidebar__title">website</h2>
             </div>
             <div class="sidebar__link-grid">
-              <a href="index.html" class="sidebar__link">
+              <a href="index.html" class="sidebar__link" aria-current="page">
                 <svg
                   width="16"
                   height="16"
@@ -257,7 +259,7 @@
 
                 <span>about</span></a
               >
-              <a href="index.html" class="sidebar__link">
+              <a href="index.html#guestbook" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -434,7 +436,7 @@
                 under construction
               </span>
               <a
-                href="index.html"
+                href="index.html#guestbook"
                 class="sidebar__blinkie sidebar__blinkie-blue"
               >
                 sign my guestbook
@@ -521,7 +523,7 @@
                 notes, snippets &amp; music from a design engineer in progress
               </p>
             </div>
-            <div class="hero__music-player"></div>
+
             <div class="hero__grid">
               <div class="hero__grid-item window-frame">
                 <h2 class="titlebar hero__titlebar">welcome.txt</h2>
@@ -638,18 +640,18 @@
                 </p>
 
                 <pre
-                  class="snippets__code"
+                  class="code-block"
                   tabindex="0"
-                ><code id="snippet-hero"><span class="c-comment">/* fade + slide the hero in */</span>
-<span class="c-selector">.hero__title</span> {
-  <span class="c-property">animation</span>: rise 0.6s ease-out both;
+                ><code id="snippet-hero"><span class="code-block__comment">/* fade + slide the hero in */</span>
+<span class="code-block__selector">.hero__title</span> {
+  <span class="code-block__property">animation</span>: rise 0.6s ease-out both;
 }
 
-<span class="c-selector">@keyframes rise</span> {
-  <span class="c-property">from</span> { opacity: 0; transform: translateY(12px); }
+<span class="code-block__selector">@keyframes rise</span> {
+  <span class="code-block__property">from</span> { opacity: 0; transform: translateY(12px); }
 }</code></pre>
 
-                <p class="snippets__status" aria-live="polite"></p>
+                <p class="copy-status" aria-live="polite"></p>
 
                 <div class="snippets__cta">
                   <button type="button" class="button" data-copy="snippet-hero">
@@ -726,7 +728,7 @@
               </div>
             </div>
           </section>
-          <section class="guestbook">
+          <section class="guestbook" id="guestbook">
             <div class="guestbook__wrapper window-frame">
               <h2 class="titlebar guestbook__titlebar">guestbook.exe</h2>
               <div class="guestbook__body window-element">
@@ -791,6 +793,182 @@
             </div>
           </section>
         </main>
+      </div>
+      <!-- music.exe: the taskbar music player. songs are listed in script.js -->
+      <div class="music-bar">
+        <span class="music-bar__label">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path d="M3 0h5v1H4v5H3zM1 5h3v3H1z" fill="currentColor" />
+          </svg>
+          music.exe
+        </span>
+
+        <!-- still CD: it doesn't spin -->
+        <div class="music-bar__cd" aria-hidden="true"></div>
+
+        <div class="music-bar__screen">
+          <span class="music-bar__eq" aria-hidden="true">
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 12px; --delay: 0ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 20px; --delay: 130ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 9px; --delay: 260ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 17px; --delay: 390ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 13px; --delay: 520ms"
+            ></span>
+          </span>
+          <p class="music-bar__info" aria-live="polite">
+            <span class="music-bar__status">paused</span>
+            <span class="music-bar__title">[song title]</span>
+          </p>
+        </div>
+
+        <div class="music-bar__controls">
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="prev"
+            aria-label="previous song"
+          >
+            <svg
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M1 1h2v6H1zM6 1h1v6H6zM5 2h1v4H5zM4 3h1v2H4z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="play"
+            aria-label="play"
+          >
+            <svg
+              class="music-bar__icon--play"
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path d="M2 1h2v1h1v1h1v2H5v1H4v1H2z" fill="currentColor" />
+            </svg>
+            <svg
+              class="music-bar__icon--pause"
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path d="M1 1h2v6H1zM5 1h2v6H5z" fill="currentColor" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="next"
+            aria-label="next song"
+          >
+            <svg
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M5 1h2v6H5zM1 1h1v6H1zM2 2h1v4H2zM3 3h1v2H3z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="music-bar__seek-row">
+          <span class="music-bar__elapsed">0:00</span>
+          <input
+            class="music-bar__seek"
+            type="range"
+            min="0"
+            max="0"
+            step="1"
+            value="0"
+            aria-label="song position"
+          />
+          <span class="music-bar__length">0:00</span>
+        </div>
+
+        <button
+          type="button"
+          class="music-bar__button"
+          data-music="mute"
+          aria-label="mute"
+          aria-pressed="false"
+        >
+          <svg
+            class="music-bar__icon--sound"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 2h1v1H5zM6 3h1v2H6zM5 5h1v1H5z"
+              fill="currentColor"
+            />
+          </svg>
+          <svg
+            class="music-bar__icon--muted"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 3h1v1H5zM7 3h1v1H7zM6 4h1v1H6zM5 5h1v1H5zM7 5h1v1H7z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="music-bar__button"
+          data-music="like"
+          aria-label="like this song"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M1 1h2v1h2V1h2v1h1v3H7v1H6v1H5v1H3V7H2V6H1V5H0V2h1z"
+              fill="currentColor"
+            />
+            <path
+              class="music-bar__heart-fill"
+              d="M1 2h2v1h2V2h2v3H6v1H5v1H3V6H2V5H1z"
+            />
+          </svg>
+        </button>
+
+        <audio class="music-bar__audio" preload="metadata"></audio>
       </div>
 
       <div class="palette-strip">

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>alexus creates</title>
+    <title>resources | alexus creates</title>
     <meta
       name="description"
-      content="alexus creates: a hand-coded blog of web design and development notes, code snippets, tutorials, videos and music."
+      content="the docs, fonts, colour tools and hosting I use to build this site."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -194,7 +194,7 @@
               <a href="links.html" class="nav__link">Links</a>
             </li>
             <li>
-              <a href="guestbook.html" class="nav__link">Guestbook</a>
+              <a href="index.html#guestbook" class="nav__link">Guestbook</a>
             </li>
           </ul>
         </nav>
@@ -257,7 +257,7 @@
 
                 <span>about</span></a
               >
-              <a href="index.html" class="sidebar__link">
+              <a href="index.html#guestbook" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -392,7 +392,11 @@
                 <!-- "new" sticker: delete this span when buttons isn't new anymore -->
                 <span class="sidebar__badge">new</span></a
               >
-              <a href="resources.html" class="sidebar__link">
+              <a
+                href="resources.html"
+                class="sidebar__link"
+                aria-current="page"
+              >
                 <svg
                   width="16"
                   height="16"
@@ -434,7 +438,7 @@
                 under construction
               </span>
               <a
-                href="index.html"
+                href="index.html#guestbook"
                 class="sidebar__blinkie sidebar__blinkie-blue"
               >
                 sign my guestbook
@@ -458,6 +462,8 @@
           </div>
         </nav>
         <main class="main-content">
+          <!-- I reuse the hero block from the home page on every page.
+               only the heading and tagline change. -->
           <section class="hero">
             <svg
               class="hero__cloud hero__cloud--left"
@@ -516,23 +522,411 @@
               <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
             </svg>
             <div class="hero__heading">
-              <h1 class="hero__title">Alexus Creates</h1>
+              <h1 class="hero__title">resources</h1>
               <p class="hero__tagline">
-                notes, snippets &amp; music from a design engineer in progress
+                tools, docs and fonts for building your own little site
               </p>
             </div>
+          </section>
 
-            <div class="hero__grid">
-              <div class="hero__grid-item window-frame">
-                <h2 class="titlebar hero__titlebar">welcome.txt</h2>
+          <!-- filter.exe: each button has data-filter, and the items below have
+               data-tags. script.js hides the items that don't match. -->
+          <section class="filter-section">
+            <div
+              class="filter window-frame"
+              role="group"
+              aria-label="filter resources"
+            >
+              <h2 class="titlebar">filter.exe</h2>
+              <div class="filter__body window-element">
+                <button
+                  type="button"
+                  class="filter__button"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  all
+                </button>
+                <button
+                  type="button"
+                  class="filter__button"
+                  data-filter="docs"
+                  aria-pressed="false"
+                >
+                  docs
+                </button>
+                <button
+                  type="button"
+                  class="filter__button"
+                  data-filter="fonts"
+                  aria-pressed="false"
+                >
+                  fonts
+                </button>
+                <button
+                  type="button"
+                  class="filter__button"
+                  data-filter="color"
+                  aria-pressed="false"
+                >
+                  color
+                </button>
+                <button
+                  type="button"
+                  class="filter__button"
+                  data-filter="hosting"
+                  aria-pressed="false"
+                >
+                  hosting
+                </button>
+                <button
+                  type="button"
+                  class="filter__button"
+                  data-filter="gifs-sounds"
+                  aria-pressed="false"
+                >
+                  gifs &amp; sounds
+                </button>
+              </div>
+            </div>
+          </section>
 
-                <div class="hero__grid-content window-element">
-                  <h3>Under Construction</h3>
-                </div>
+          <!-- each window has data-tags, so the filter shows one category at a time -->
+          <section class="page-layout page-layout--two" aria-label="resources">
+            <div class="resources-list window-frame" data-tags="docs">
+              <h2 class="titlebar">docs.txt</h2>
+              <div class="resources-list__body window-element">
+                <ul class="link-list">
+                  <li class="link-list__item">
+                    <a
+                      class="link-list__link"
+                      href="https://developer.mozilla.org"
+                      >MDN Web Docs</a
+                    >
+                    <span class="link-list__url">developer.mozilla.org</span>
+                    <p class="link-list__note">
+                      the reference for every HTML tag, CSS property and JS
+                      method.
+                    </p>
+                  </li>
+                  <li class="link-list__item">
+                    <a class="link-list__link" href="https://web.dev"
+                      >web.dev</a
+                    >
+                    <span class="link-list__url">web.dev</span>
+                    <p class="link-list__note">
+                      guides on layout, accessibility and performance.
+                    </p>
+                  </li>
+                  <li class="link-list__item">
+                    <a class="link-list__link" href="https://caniuse.com"
+                      >Can I use</a
+                    >
+                    <span class="link-list__url">caniuse.com</span>
+                    <p class="link-list__note">
+                      check which browsers support a feature before I use it.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="resources-list window-frame" data-tags="fonts">
+              <h2 class="titlebar">fonts.txt</h2>
+              <div class="resources-list__body window-element">
+                <ul class="link-list">
+                  <li class="link-list__item">
+                    <a
+                      class="link-list__link"
+                      href="https://fonts.google.com/specimen/Pixelify+Sans"
+                      >Pixelify Sans</a
+                    >
+                    <span class="link-list__url"
+                      >fonts.google.com/specimen/Pixelify+Sans</span
+                    >
+                    <p class="link-list__note">
+                      the pixel font for titles on this site.
+                    </p>
+                  </li>
+                  <li class="link-list__item">
+                    <a
+                      class="link-list__link"
+                      href="https://fonts.google.com/specimen/VT323"
+                      >VT323</a
+                    >
+                    <span class="link-list__url"
+                      >fonts.google.com/specimen/VT323</span
+                    >
+                    <p class="link-list__note">
+                      the screen font for dates, labels and the counter.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="resources-list window-frame" data-tags="color">
+              <h2 class="titlebar">color.txt</h2>
+              <div class="resources-list__body window-element">
+                <ul class="link-list">
+                  <li class="link-list__item">
+                    <a class="link-list__link" href="https://coolors.co"
+                      >Coolors</a
+                    >
+                    <span class="link-list__url">coolors.co</span>
+                    <p class="link-list__note">
+                      build and save colour palettes.
+                    </p>
+                  </li>
+                  <li class="link-list__item">
+                    <a
+                      class="link-list__link"
+                      href="https://webaim.org/resources/contrastchecker/"
+                      >WebAIM contrast checker</a
+                    >
+                    <span class="link-list__url"
+                      >webaim.org/resources/contrastchecker</span
+                    >
+                    <p class="link-list__note">
+                      makes sure text is readable on its background.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="resources-list window-frame" data-tags="hosting">
+              <h2 class="titlebar">hosting.txt</h2>
+              <div class="resources-list__body window-element">
+                <ul class="link-list">
+                  <li class="link-list__item">
+                    <a class="link-list__link" href="https://neocities.org"
+                      >Neocities</a
+                    >
+                    <span class="link-list__url">neocities.org</span>
+                    <p class="link-list__note">
+                      free hosting for hand-coded sites. this site lives here.
+                    </p>
+                  </li>
+                  <li class="link-list__item">
+                    <a class="link-list__link" href="https://github.com"
+                      >GitHub</a
+                    >
+                    <span class="link-list__url">github.com</span>
+                    <p class="link-list__note">
+                      saves every version of my code.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="resources-list window-frame" data-tags="gifs-sounds">
+              <h2 class="titlebar">gifs-and-sounds.txt</h2>
+              <div class="resources-list__body window-element">
+                <ul class="link-list">
+                  <li class="link-list__item">
+                    <a class="link-list__link" href="https://gifcities.org"
+                      >GifCities</a
+                    >
+                    <span class="link-list__url">gifcities.org</span>
+                    <p class="link-list__note">search old GeoCities gifs.</p>
+                  </li>
+                  <li class="link-list__item">
+                    <a class="link-list__link" href="https://freesound.org"
+                      >Freesound</a
+                    >
+                    <span class="link-list__url">freesound.org</span>
+                    <p class="link-list__note">
+                      free clicks and little sound effects.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="more-links window-frame">
+              <h2 class="titlebar">more.txt</h2>
+              <div class="more-links__body window-element">
+                <p class="window-text">want sites to visit, not tools?</p>
+                <a class="text-link" href="links.html">see my links page</a>
+                <a class="text-link" href="buttons.html">grab my buttons</a>
               </div>
             </div>
           </section>
         </main>
+      </div>
+
+      <!-- music.exe: the taskbar music player. songs are listed in script.js -->
+      <div class="music-bar">
+        <span class="music-bar__label">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path d="M3 0h5v1H4v5H3zM1 5h3v3H1z" fill="currentColor" />
+          </svg>
+          music.exe
+        </span>
+
+        <!-- still CD: it doesn't spin -->
+        <div class="music-bar__cd" aria-hidden="true"></div>
+
+        <div class="music-bar__screen">
+          <span class="music-bar__eq" aria-hidden="true">
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 12px; --delay: 0ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 20px; --delay: 130ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 9px; --delay: 260ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 17px; --delay: 390ms"
+            ></span>
+            <span
+              class="music-bar__eq-bar"
+              style="--h: 13px; --delay: 520ms"
+            ></span>
+          </span>
+          <p class="music-bar__info" aria-live="polite">
+            <span class="music-bar__status">paused</span>
+            <span class="music-bar__title">[song title]</span>
+          </p>
+        </div>
+
+        <div class="music-bar__controls">
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="prev"
+            aria-label="previous song"
+          >
+            <svg
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M1 1h2v6H1zM6 1h1v6H6zM5 2h1v4H5zM4 3h1v2H4z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="play"
+            aria-label="play"
+          >
+            <svg
+              class="music-bar__icon--play"
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path d="M2 1h2v1h1v1h1v2H5v1H4v1H2z" fill="currentColor" />
+            </svg>
+            <svg
+              class="music-bar__icon--pause"
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path d="M1 1h2v6H1zM5 1h2v6H5z" fill="currentColor" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="music-bar__button"
+            data-music="next"
+            aria-label="next song"
+          >
+            <svg
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M5 1h2v6H5zM1 1h1v6H1zM2 2h1v4H2zM3 3h1v2H3z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="music-bar__seek-row">
+          <span class="music-bar__elapsed">0:00</span>
+          <input
+            class="music-bar__seek"
+            type="range"
+            min="0"
+            max="0"
+            step="1"
+            value="0"
+            aria-label="song position"
+          />
+          <span class="music-bar__length">0:00</span>
+        </div>
+
+        <button
+          type="button"
+          class="music-bar__button"
+          data-music="mute"
+          aria-label="mute"
+          aria-pressed="false"
+        >
+          <svg
+            class="music-bar__icon--sound"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 2h1v1H5zM6 3h1v2H6zM5 5h1v1H5z"
+              fill="currentColor"
+            />
+          </svg>
+          <svg
+            class="music-bar__icon--muted"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 3h1v1H5zM7 3h1v1H7zM6 4h1v1H6zM5 5h1v1H5zM7 5h1v1H7z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="music-bar__button"
+          data-music="like"
+          aria-label="like this song"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M1 1h2v1h2V1h2v1h1v3H7v1H6v1H5v1H3V7H2V6H1V5H0V2h1z"
+              fill="currentColor"
+            />
+            <path
+              class="music-bar__heart-fill"
+              d="M1 2h2v1h2V2h2v3H6v1H5v1H3V6H2V5H1z"
+            />
+          </svg>
+        </button>
+
+        <audio class="music-bar__audio" preload="metadata"></audio>
       </div>
 
       <div class="palette-strip">

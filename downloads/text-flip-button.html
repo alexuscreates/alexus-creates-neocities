@@ -3,25 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gradient border button</title>
+    <title>Text flip border button</title>
     <meta
       name="description"
-      content="A pill button with a vibrant gradient border, made from one element."
+      content="A pill button with a text slide up animation on hover"
     />
     <!--
-      gradient border button, by alexus creates
+      text flip border button, by alexus creates
 
       HOW TO USE
       1. Copy the <style> block (skip the "Page" section) into your CSS file.
       2. Copy the <button> from <body> into your HTML.
-      3. Change the settings at the top of .gradient-border-button to restyle it.
-
-      Class names use BEM:
-        .gradient-border-button   the button (block)
-      There's no wrapper div: the gradient border is a background layer on the
-      button itself, so the whole ring is clickable.
-      The settings are set on the button, not :root, so they can't clash
-      with variables already on your site.
+      3. Change the settings at the top of .text-flip-button to restyle it.
+     
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,7 +101,7 @@
     <main>
       <button type="button" class="text-flip-button" aria-label="view-projects">
         <span class="text-flip__top" aria-hidden="true">View projects</span>
-        <span class="text-flip__bottom" aria-hidden="true">Let's Go</span>
+        <span class="text-flip__bottom" aria-hidden="true">Let's go</span>
       </button>
     </main>
   </body>
