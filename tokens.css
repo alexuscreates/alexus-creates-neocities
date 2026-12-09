@@ -27,6 +27,7 @@
 
   /* ---------- window ---------- */
   --window-body: #ffdff0; /* content window background */
+  --note-bg: #fff3d6; /* "why it works" notes, same cream as the clouds */
   --titlebar: #a3b4e8; /* window title bars */
   --chrome: #efeaf7; /* outer window, sidebar, menu + status bars */
   --chrome-divider: #c9c0d8; /* lines between chrome areas */
@@ -130,5 +131,5 @@
   --button-press: 3px; /* how far chunky buttons move down when pressed */
 
   /* Note: custom properties can't be used inside @media queries,
-     so the mobile breakpoint (700px) is written by hand in style.css. */
+     so the mobile breakpoint (768px) is written by hand in style.css. */
 }

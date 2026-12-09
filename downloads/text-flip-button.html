@@ -15,6 +15,11 @@
       1. Copy the <style> block (skip the "Page" section) into your CSS file.
       2. Copy the <button> from <body> into your HTML.
       3. Change the settings at the top of .text-flip-button to restyle it.
+
+      LICENSE
+      Free to use on personal and commercial sites. You can change it
+      however you like. Credit is appreciated but not required:
+      https://alexus-creates.neocities.org
      
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,7 +71,6 @@
 
         position: relative;
         overflow: hidden;
-        transition: transform var(--dur) ease;
         height: 44px; /* big enough to tap */
         padding: 8px 20px;
         border: var(--btn-border) solid var(--btn-ink);
@@ -90,18 +94,38 @@
         transform: translateY(-180%);
       }
 
-      .text-flip__bottom {
+      .text-flip-button__bottom {
         position: absolute;
         inset: 100% 0 auto 0;
+      }
+
+      .text-flip-button:focus-visible {
+        outline: 3px solid var(--btn-focus);
+        outline-offset: 3px;
+      }
+
+      /* reduced motion: the label stays put */
+      @media (prefers-reduced-motion: reduce) {
+        .text-flip-button span {
+          transition: none;
+        }
+        .text-flip-button:hover span,
+        .text-flip-button:focus-visible span {
+          transform: none;
+        }
       }
     </style>
   </head>
 
   <body>
     <main>
-      <button type="button" class="text-flip-button" aria-label="view-projects">
-        <span class="text-flip__top" aria-hidden="true">View projects</span>
-        <span class="text-flip__bottom" aria-hidden="true">Let's go</span>
+      <button type="button" class="text-flip-button" aria-label="View projects">
+        <span class="text-flip-button__top" aria-hidden="true"
+          >View projects</span
+        >
+        <span class="text-flip-button__bottom" aria-hidden="true"
+          >Let's go</span
+        >
       </button>
     </main>
   </body>

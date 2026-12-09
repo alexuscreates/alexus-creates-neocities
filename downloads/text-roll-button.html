@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>text roll button</title>
+    <meta
+      name="description"
+      content="A button whose label rolls up on hover and keyboard focus. HTML and CSS only."
+    />
+    <!--
+      text roll button, by alexus creates
+      tutorial: https://alexuscreates.neocities.org/tutorials/text-roll-button.html
+
+      LICENSE
+      Free to use on personal and commercial sites. You can change it
+      however you like. Credit is appreciated but not required:
+      https://alexus-creates.neocities.org
+    -->
+    <style>
+      .roll-button {
+        display: inline-flex;
+        flex-direction: column;
+        height: 2.5rem;
+        overflow: hidden; /* hides the second label */
+      }
+      .roll-button__text {
+        line-height: 2.5rem; /* same as the height */
+      }
+      .roll-button__text {
+        transition: transform 0.3s ease;
+      }
+      .roll-button:hover .roll-button__text,
+      .roll-button:focus-visible .roll-button__text {
+        transform: translateY(-100%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .roll-button__text {
+          transition: none;
+        }
+        .roll-button:hover .roll-button__text,
+        .roll-button:focus-visible .roll-button__text {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="roll-button" href="#">
+      <span class="roll-button__text">hover me</span>
+      <span class="roll-button__text" aria-hidden="true">hover me</span>
+    </a>
+  </body>
+</html>

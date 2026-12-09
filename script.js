@@ -1,11 +1,13 @@
 // script.js — alexus creates
 
 // copy buttons: <button data-copy="id-of-the-code-element">
+// the "copied!" message goes in the nearest .code-example (blog posts have a few
+// per window) or, if there isn't one, the window the button is in
 document.querySelectorAll("[data-copy]").forEach((button) => {
   button.addEventListener("click", async () => {
     const code = document.getElementById(button.dataset.copy);
     const status = button
-      .closest(".window-element")
+      .closest(".code-example, .window-element")
       .querySelector(".copy-status");
 
     try {
@@ -61,7 +63,9 @@ if (musicBar) {
   const loadTrack = (index) => {
     // the % wraps around: after the last song comes the first
     current = (index + tracks.length) % tracks.length;
-    audio.src = tracks[current].src;
+    // pages inside the tutorials folder add data-root="../" to the music bar,
+    // so the audio path still points at the audio folder one level up
+    audio.src = (musicBar.dataset.root || "") + tracks[current].src;
     title.textContent = tracks[current].title;
     seek.value = 0;
     seek.style.setProperty("--progress", "0%");

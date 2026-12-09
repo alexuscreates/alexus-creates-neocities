@@ -22,6 +22,11 @@
       button itself, so the whole ring is clickable.
       The settings are set on the button, not :root, so they can't clash
       with variables already on your site.
+
+      LICENSE
+      Free to use on personal and commercial sites. You can change it
+      however you like. Credit is appreciated but not required:
+      https://alexus-creates.neocities.org
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -125,8 +130,15 @@
         outline-offset: 4px;
       }
 
+      /* reduced motion: no lift and no fade. the glow still shows on
+         hover and focus, so the button still reacts */
       @media (prefers-reduced-motion: reduce) {
-        .gradient-border-button:hover {
+        .gradient-border-button,
+        .gradient-border-button::after {
+          transition: none;
+        }
+        .gradient-border-button:hover,
+        .gradient-border-button:focus-visible {
           transform: none;
         }
       }

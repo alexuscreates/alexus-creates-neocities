@@ -48,7 +48,7 @@ h2 {
 /* custom pixel cursors */
 body {
   cursor:
-    url("img/cursors/paint-pot.png") 29 27,
+    url("img/cursors/strawberry.png") 29 27,
     auto;
 }
 
@@ -77,7 +77,8 @@ summary,
   transform: translateY(3px);
   box-shadow: 0 1px 0 var(--button-shadow);
 }
-.button:focus-visible {
+
+.b .button:focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 2px;
 }
@@ -146,7 +147,7 @@ section {
   color: var(--text);
   font-size: var(--size-body);
   min-height: var(--tile-height);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-5) var(--space-4);
 }
 
 .underlined-link,
@@ -469,8 +470,7 @@ textarea {
   font-size: var(--size-window-title);
 }
 
-.blog__tag,
-.snippets__tag {
+.blog__tag {
   border: var(--border-thick) solid var(--border);
   background-color: var(--panel);
   padding: var(--space-1) var(--space-2);
@@ -498,10 +498,6 @@ textarea {
 /* snippets  */
 /* /////////////////////////////////////////////////// */
 
-.snippets__tag {
-  font-family: var(--font-pixel);
-  cursor: pointer;
-}
 .snippets__label {
   font-size: var(--size-window-title);
 }
@@ -575,10 +571,15 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
 .tutorials__list-item {
   display: flex;
   gap: var(--space-3);
+}
+
+.tutorials__button {
+  margin-bottom: var(--space-4);
 }
 
 /* /////////////////////////////////////////////////// */
@@ -658,16 +659,6 @@ textarea {
 /* buttons page  */
 /* /////////////////////////////////////////////////// */
 
-.button-page__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
-}
-.buttons-page__how-to-list {
-  list-style-type: decimal;
-  padding-inline: var(--space-4);
-}
-
 /* my-buttons.exe: live previews + downloads */
 .buttons-page {
   display: flex;
@@ -719,6 +710,67 @@ textarea {
   width: var(--space-4);
   height: var(--space-4);
 }
+/* /////////////////////////////////////////////////// */
+/* featured button (home page)                         */
+/* /////////////////////////////////////////////////// */
+
+/* two columns: the live preview on the left, the details on the right.
+   minmax(0, 1fr) stops the iframe from stretching its column */
+.featured-button__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+/* the iframe is the download file itself, on a white stage
+   with a sunken bevel so it looks like a screen inside the window */
+.featured-button__preview {
+  width: 100%;
+  height: 12rem;
+  border: var(--border-thin) inset var(--bevel-light);
+  background-color: var(--bevel-light);
+}
+
+.featured-button__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  line-height: var(--line-body);
+}
+
+.featured-button__name {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: var(--size-window-title);
+  color: var(--heading-accent);
+}
+
+/* .button gives the pink look; this lines up the icon and the text */
+.featured-button__download {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.featured-button__icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.featured-button__links {
+  font-size: 0.9375rem;
+}
+
+/* on a phone the preview sits on top and the details go under it */
+@media (max-width: 768px) {
+  .featured-button__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* /////////////////////////////////////////////////// */
 /* music player  */
 /* /////////////////////////////////////////////////// */
@@ -1269,36 +1321,8 @@ textarea {
 }
 
 /* /////////////////////////////////////////////////// */
-/* start-here + tutorials page                         */
+/* tutorials page                                      */
 /* /////////////////////////////////////////////////// */
-
-.start-here__steps {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.start-here__step {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  background-color: var(--window-body);
-  border: var(--border-thin) inset var(--bevel-light);
-}
-
-.start-here__number {
-  font-family: var(--font-pixel);
-  font-size: 1.75rem;
-  line-height: 1;
-  color: var(--link-hover-bg);
-}
-
-.start-here__text {
-  font-size: 0.875rem;
-  line-height: var(--line-body);
-}
 
 .tutorials__item {
   display: flex;
@@ -1562,8 +1586,512 @@ textarea {
   .page-layout--two,
   .page-layout--three,
   .page-layout--profile,
-  .snippets__grid,
-  .start-here__steps {
+  .snippets__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* /////////////////////////////////////////////////// */
+/* single tutorial page (tutorials/*.html)             */
+/* /////////////////////////////////////////////////// */
+
+/* page-bar: the strip at the top of tutorials and posts. breadcrumb on the left,
+   level / time / language tags on the right. it wraps on small screens */
+.page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.page-bar__crumbs {
+  display: flex;
+  gap: var(--space-2);
+  font-family: var(--font-screen);
+  font-size: 1.25rem;
+  color: var(--text-strong);
+}
+
+/* small headings inside a window, like "you'll make" */
+.lesson__heading {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  color: var(--heading-accent);
+  margin-bottom: var(--space-2);
+}
+
+/* code inside a sentence, like aria-hidden */
+.lesson__inline-code {
+  font-family: var(--font-code);
+  background-color: var(--panel);
+  padding: 0 0.25em;
+}
+
+/* the download link looks like my chunky .button, so it needs the
+   underline taken off and flex to centre the text like a real button */
+.lesson__download {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* demo.exe: the finished button on a little piece of sky */
+.demo__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.demo__stage {
+  width: 100%;
+  min-height: 9rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    var(--canvas-sky-1),
+    var(--canvas-sky-2) 30%,
+    var(--canvas-sky-3) 65%,
+    var(--canvas-sky-4)
+  );
+  /* dark top-left, light bottom-right = sunken, like the code blocks */
+  border: var(--border-thin) solid;
+  border-color: var(--bevel-shade) var(--bevel-light) var(--bevel-light)
+    var(--bevel-shade);
+}
+
+.demo__hint {
+  font-family: var(--font-screen);
+  font-size: 1.125rem;
+  color: var(--text-strong);
+}
+
+/* before-you-start.txt: two columns side by side */
+.lesson-start__body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  line-height: var(--line-body);
+}
+
+/* one step = one window. flex column + gap spaces everything inside
+   evenly, so I don't need margins on each paragraph */
+.lesson-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  line-height: var(--line-body);
+}
+
+.lesson-step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: var(--size-window-title);
+  color: var(--heading-accent);
+}
+
+/* the pink number square. it gets the same shadow as my buttons */
+.lesson-step__number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: var(--border);
+  color: var(--link-hover-text);
+  font-size: 1rem;
+  box-shadow: var(--shadow-button);
+}
+
+/* the file name tab that sits on top of a code block.
+   the negative margin cancels the flex gap so it touches the code */
+.lesson-step__file {
+  align-self: flex-start;
+  margin-bottom: calc(var(--space-3) * -1);
+  padding: 0 var(--space-3);
+  background-color: var(--code-bg);
+  color: var(--code-property);
+  font-family: var(--font-screen);
+  font-size: 1.125rem;
+}
+
+.lesson-step__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* the yellow "why it works" note. a left border reads as a side note */
+.lesson-tip {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--note-bg);
+  border-left: 4px solid var(--border);
+}
+
+.lesson-tip__label {
+  font-family: var(--font-screen);
+  font-size: 1.125rem;
+  color: var(--text-strong);
+}
+
+/* the full code is long, so it scrolls inside its own box */
+.lesson-step__code--full {
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+/* previous / next links at the bottom. two columns, so "next"
+   always lands on the right even when there's no "previous" */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.pager__link--next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.pager__label {
+  font-family: var(--font-screen);
+  font-size: 1.125rem;
+  color: var(--text-strong);
+}
+
+.pager__title {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.pager__link:hover .pager__title,
+.pager__link:focus-visible .pager__title {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+/* right column. sticky keeps it in view while the steps scroll past.
+   top: 0 works because main is the box that scrolls, not the page */
+.lesson-aside {
+  position: sticky;
+  top: 0;
+}
+
+.lesson-contents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  font-size: 0.9375rem;
+}
+
+.get-code__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.get-code__button {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.get-code__note,
+.lesson-aside__text {
+  font-size: 0.875rem;
+  line-height: var(--line-body);
+}
+
+/* /////////////////////////////////////////////////// */
+/* tutorial demos: the buttons each tutorial teaches   */
+/* /////////////////////////////////////////////////// */
+
+/* text roll: the button is one line tall and hides overflow,
+   so only the first label shows. on hover both labels move up
+   by their own height and the copy rolls into view */
+.roll-button {
+  display: inline-flex;
+  flex-direction: column;
+  height: 2.75rem;
+  overflow: hidden;
+  padding: 0 var(--space-4);
+  background-color: var(--panel);
+  border: var(--border-thick) solid var(--border);
+  box-shadow: var(--shadow-button);
+  font-family: var(--font-pixel);
+  font-size: 1.125rem;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+.roll-button__text {
+  line-height: 2.5rem; /* matches the inside height so the roll stops in the right place */
+  transition: transform 0.3s ease;
+}
+
+.roll-button:hover .roll-button__text,
+.roll-button:focus-visible .roll-button__text {
+  transform: translateY(-100%);
+}
+
+.roll-button:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* icon grow: a circle behind the arrow scales up until it fills the pill.
+   the settings live on the button so they can't clash with my tokens */
+.icon-grow-button {
+  --btn-tint: #fff3e8;
+  --btn-line: #ffcf9f;
+  --btn-ink: #c2410c;
+  --btn-focus: #7c3aed;
+  --dur: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--btn-ink);
+  background-color: var(--btn-tint);
+  color: var(--btn-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative; /* the circle is positioned inside the pill */
+  overflow: hidden; /* cuts the circle off at the pill's edge */
+  isolation: isolate; /* keeps the z-index: -1 circle above the pill's background */
+  transition: color var(--dur) var(--ease-out);
+}
+
+.icon-grow-button__circle {
+  position: relative;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--btn-line);
+}
+
+.icon-grow-button__circle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--btn-ink);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.icon-grow-button__icon {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.icon-grow-button:hover,
+.icon-grow-button:focus-visible {
+  color: var(--btn-line);
+}
+
+.icon-grow-button:hover .icon-grow-button__circle::before,
+.icon-grow-button:focus-visible .icon-grow-button__circle::before {
+  transform: scale(8);
+}
+
+.icon-grow-button:hover .icon-grow-button__icon,
+.icon-grow-button:focus-visible .icon-grow-button__icon {
+  transform: rotate(45deg);
+}
+
+.icon-grow-button:focus-visible {
+  outline: 2px solid var(--btn-focus);
+  outline-offset: 2px;
+}
+
+/* if someone turns animations off, both buttons still change
+   on hover, they just don't move */
+@media (prefers-reduced-motion: reduce) {
+  .roll-button__text,
+  .icon-grow-button,
+  .icon-grow-button__circle::before,
+  .icon-grow-button__icon {
+    transition: none;
+  }
+
+  .roll-button:hover .roll-button__text,
+  .roll-button:focus-visible .roll-button__text,
+  .icon-grow-button:hover .icon-grow-button__icon,
+  .icon-grow-button:focus-visible .icon-grow-button__icon {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .lesson-start__body,
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pager__link--next {
+    grid-column: auto;
+  }
+
+  .lesson-aside {
+    position: static; /* on a phone the aside is under the steps, so no sticking */
+  }
+}
+
+/* /////////////////////////////////////////////////// */
+/* 404 page (not_found.html)                           */
+/* /////////////////////////////////////////////////// */
+
+/* one small window, centred, so the page doesn't feel empty */
+.not-found {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.not-found__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  line-height: var(--line-body);
+}
+
+/* /////////////////////////////////////////////////// */
+/* single blog post (blog/*.html)                      */
+/* /////////////////////////////////////////////////// */
+
+/* the post window is narrower than main so lines stay easy to read
+   (about 70 characters), and margin-inline: auto centres it */
+.post {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+/* flex column + gap spaces every paragraph, heading and code box
+   evenly, so none of them need their own margins */
+.post__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  line-height: var(--line-body);
+}
+
+.post__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-thin) dotted var(--border);
+}
+
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.post__title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: var(--size-site-title);
+  line-height: 1.1;
+  color: var(--heading-accent);
+}
+
+/* the intro is a little bigger so it reads as the summary */
+.post__intro {
+  font-size: 1.125rem;
+}
+
+.post__heading {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: var(--size-window-title);
+  color: var(--heading-accent);
+  margin-top: var(--space-3);
+}
+
+.post__inline-code {
+  font-family: var(--font-code);
+  background-color: var(--panel);
+  padding: 0 0.25em;
+}
+
+.post__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+/* on a post, the breadcrumb lines up with the centred post window */
+.page-bar--post {
+  max-width: 46rem;
+  margin: var(--space-4) auto var(--space-3);
+}
+
+.post__pager {
+  max-width: 46rem;
+  margin: var(--space-4) auto 0;
+  padding: 0;
+}
+
+.post__back {
+  max-width: 46rem;
+  margin: var(--space-3) auto var(--space-5);
+}
+
+/* code-example: a file name tab, the code, and its copy button.
+   it's its own block so posts, tutorials or any page can use it.
+   script.js puts the "copied!" message in the nearest one */
+.code-example {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-example__file {
+  align-self: flex-start;
+  padding: 0 var(--space-3);
+  background-color: var(--code-bg);
+  color: var(--code-property);
+  font-family: var(--font-screen);
+  font-size: 1.125rem;
+}
+
+.code-example__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  .post__body {
+    padding: var(--space-4);
   }
 }

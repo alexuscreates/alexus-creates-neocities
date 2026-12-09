@@ -9,6 +9,7 @@
       content="alexus creates: a hand-coded blog of web design and development notes, code snippets, tutorials, videos and music."
     />
 
+    <link rel="icon" href="img/cursors/strawberry.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -574,52 +575,52 @@
                       <time class="blog__date" datetime="2026-12-07"
                         >12.07.2026</time
                       >
-                      <span class="blog__tag">TAG</span>
+                      <span class="blog__tag">css</span>
                     </div>
                     <div class="blog__list-bottom">
-                      <a href="blog.html" class="blog__post-title"
-                        >[Post One Title]</a
+                      <a
+                        href="blog/inner-scroll-window.html"
+                        class="blog__post-title"
+                        >how I built a window that scrolls on the inside</a
                       >
                       <p>
-                        Lorem ipsum dolor sit, amet consectetur adipisicing
-                        elit. Reiciendis autem distinctio dolore corporis
-                        incidunt! Fuga id mollitia inventore ab alias?
+                        the whole site is one fixed-height window. flexbox,
+                        min-height: 0 and overflow-y: auto let the sidebar and
+                        the posts scroll on their own.
                       </p>
                     </div>
                   </li>
                   <li class="blog__list-item">
                     <div class="blog__list-top">
-                      <time class="blog__date" datetime="2026-12-07"
-                        >12.07.2026</time
+                      <time class="blog__date" datetime="2026-12-03"
+                        >12.03.2026</time
                       >
-                      <span class="blog__tag">TAG</span>
+                      <span class="blog__tag">css</span>
                     </div>
                     <div class="blog__list-bottom">
-                      <a href="blog.html" class="blog__post-title"
-                        >[Post One Title]</a
+                      <a href="blog/bem-naming.html" class="blog__post-title"
+                        >BEM naming for a tiny hand-coded site</a
                       >
                       <p>
-                        Lorem ipsum dolor sit, amet consectetur adipisicing
-                        elit. Reiciendis autem distinctio dolore corporis
-                        incidunt! Fuga id mollitia inventore ab alias?
+                        blocks, elements and modifiers kept my class names from
+                        colliding once the site grew past three pages.
                       </p>
                     </div>
                   </li>
                   <li class="blog__list-item">
                     <div class="blog__list-top">
-                      <time class="blog__date" datetime="2026-12-07"
-                        >12.07.2026</time
+                      <time class="blog__date" datetime="2026-11-20"
+                        >11.20.2026</time
                       >
-                      <span class="blog__tag">TAG</span>
+                      <span class="blog__tag">design</span>
                     </div>
                     <div class="blog__list-bottom">
-                      <a href="blog.html" class="blog__post-title"
-                        >[Post One Title]</a
+                      <a href="blog/color-tokens.html" class="blog__post-title"
+                        >color tokens with CSS custom properties</a
                       >
                       <p>
-                        Lorem ipsum dolor sit, amet consectetur adipisicing
-                        elit. Reiciendis autem distinctio dolore corporis
-                        incidunt! Fuga id mollitia inventore ab alias?
+                        one tokens file holds every pink, purple and sky
+                        gradient, so a colour change happens in one place.
                       </p>
                     </div>
                   </li>
@@ -669,41 +670,28 @@
                 <ul class="tutorials__list">
                   <li class="tutorials__list-item">
                     <a
-                      href="tutorials.html"
+                      href="tutorials/text-roll-button.html"
                       class="tutorials__post-title underlined-link"
-                      >[HTML tutorial]</a
+                      >text roll button</a
                     >
-                    <p>[beginner, 25 minutes]</p>
+                    <p>beginner, 20 minutes</p>
                   </li>
                   <li class="tutorials__list-item">
                     <a
-                      href="tutorials.html"
+                      href="tutorials/icon-grow-button.html"
                       class="tutorials__post-title underlined-link"
-                      >[CSS tutorial]</a
+                      >icon grow button</a
                     >
-                    <p>[beginner, 10 minutes]</p>
-                  </li>
-                  <li class="tutorials__list-item">
-                    <a
-                      href="tutorials.html"
-                      class="tutorials__post-title underlined-link"
-                      >[Javascript tutorial]</a
-                    >
-                    <p>[intermediate, 45 minutes]</p>
-                  </li>
-                  <li class="tutorials__list-item">
-                    <a
-                      href="tutorials.html"
-                      class="tutorials__post-title underlined-link"
-                      >[Javascript tutorial]</a
-                    >
-                    <p>[intermediate, 30 minutes]</p>
+                    <p>intermediate, 25 minutes</p>
                   </li>
                 </ul>
+                <a href="tutorials.html" class="button tutorials__button"
+                  >more tutorials →</a
+                >
               </div>
             </div>
           </section>
-          <section class="videos">
+          <!-- <section class="videos">
             <div class="videos__wrapper window-frame">
               <h2 class="titlebar videos__titlebar">videos.mov</h2>
               <div class="videos__body window-element">
@@ -724,6 +712,66 @@
                     <div class="videos__grid-frame" aria-hidden="true"></div>
                     <span class="videos__title">[Name of Video]</span>
                   </a>
+                </div>
+              </div>
+            </div>
+          </section> -->
+
+          <!-- featured-button.exe: one button from my buttons page.
+               the preview is the real download file in an iframe,
+               so what people see is exactly what they download. -->
+          <section class="featured-button">
+            <div class="featured-button__wrapper window-frame">
+              <h2 class="titlebar">featured-button.exe</h2>
+              <div class="featured-button__body window-element">
+                <iframe
+                  class="featured-button__preview"
+                  src="downloads/icon-grow-button.html"
+                  title="icon grow button preview"
+                  loading="lazy"
+                ></iframe>
+                <div class="featured-button__info">
+                  <h3 class="featured-button__name">icon grow button</h3>
+                  <p class="featured-button__text">
+                    hover or tab to it: the arrow's circle grows until it fills
+                    the whole pill. one .html file, no JavaScript.
+                  </p>
+                  <ul class="tag-list" aria-label="built with">
+                    <li class="tag">html</li>
+                    <li class="tag">css</li>
+                  </ul>
+                  <!-- download="..." saves the file instead of opening it.
+                       it only works once the site is online, not from file:// -->
+                  <a
+                    class="button featured-button__download"
+                    href="downloads/icon-grow-button.html"
+                    download="icon-grow-button.html"
+                    aria-label="download .html: icon grow button"
+                  >
+                    <svg
+                      class="featured-button__icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 8 8"
+                      aria-hidden="true"
+                      shape-rendering="crispEdges"
+                    >
+                      <path
+                        d="M3 0h2v3h2v1H6v1H5v1H3V5H2V4H1V3h2zM0 6h1v1h6V6h1v2H0z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <span>download .html</span>
+                  </a>
+                  <p class="featured-button__links">
+                    <a class="text-link" href="tutorials/icon-grow-button.html"
+                      >how I made it</a
+                    >
+                    &middot;
+                    <a class="text-link" href="buttons.html"
+                      >all buttons &rarr;</a
+                    >
+                  </p>
                 </div>
               </div>
             </div>
