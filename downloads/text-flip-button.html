@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gradient border button</title>
+    <meta
+      name="description"
+      content="A pill button with a vibrant gradient border, made from one element."
+    />
+    <!--
+      gradient border button, by alexus creates
+
+      HOW TO USE
+      1. Copy the <style> block (skip the "Page" section) into your CSS file.
+      2. Copy the <button> from <body> into your HTML.
+      3. Change the settings at the top of .gradient-border-button to restyle it.
+
+      Class names use BEM:
+        .gradient-border-button   the button (block)
+      There's no wrapper div: the gradient border is a background layer on the
+      button itself, so the whole ring is clickable.
+      The settings are set on the button, not :root, so they can't clash
+      with variables already on your site.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------- Page (demo only, safe to delete) ---------- */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Google Sans",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.55;
+        color: #18181b;
+        background: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      /* ---------- Button ---------- */
+
+      .text-flip-button {
+        /* settings: change these to restyle the button */
+        --btn-fill: #ff90e8;
+        --btn-ink: #000000;
+        --btn-border: 3px;
+        --btn-focus: #000000;
+        --dur: 300ms;
+        --btn-shadow: 4px 4px 0 #000000;
+
+        position: relative;
+        overflow: hidden;
+        transition: transform var(--dur) ease;
+        height: 44px; /* big enough to tap */
+        padding: 8px 20px;
+        border: var(--btn-border) solid var(--btn-ink);
+        box-shadow: var(--btn-shadow);
+        background-color: var(--btn-fill);
+        color: var(--btn-ink);
+        font: inherit; /* buttons don't use the page font unless you tell them to */
+        font-weight: 600;
+        cursor: pointer;
+        transition: box-shadow var(--dur) ease;
+      }
+
+      .text-flip-button span {
+        display: block;
+        line-height: 1.01;
+        transition: transform var(--dur) ease;
+      }
+
+      .text-flip-button:hover span,
+      .text-flip-button:focus-visible span {
+        transform: translateY(-180%);
+      }
+
+      .text-flip__bottom {
+        position: absolute;
+        inset: 100% 0 auto 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <button type="button" class="text-flip-button" aria-label="view-projects">
+        <span class="text-flip__top" aria-hidden="true">View projects</span>
+        <span class="text-flip__bottom" aria-hidden="true">Let's Go</span>
+      </button>
+    </main>
+  </body>
+</html>

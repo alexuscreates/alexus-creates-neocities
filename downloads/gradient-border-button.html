@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gradient border button</title>
+    <meta
+      name="description"
+      content="A pill button with a vibrant gradient border, made from one element."
+    />
+    <!--
+      gradient border button, by alexus creates
+
+      HOW TO USE
+      1. Copy the <style> block (skip the "Page" section) into your CSS file.
+      2. Copy the <button> from <body> into your HTML.
+      3. Change the settings at the top of .gradient-border-button to restyle it.
+
+      Class names use BEM:
+        .gradient-border-button   the button (block)
+      There's no wrapper div: the gradient border is a background layer on the
+      button itself, so the whole ring is clickable.
+      The settings are set on the button, not :root, so they can't clash
+      with variables already on your site.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------- Page (demo only, safe to delete) ---------- */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Google Sans",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.55;
+        color: #18181b;
+        background: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      /* ---------- Button ---------- */
+
+      .gradient-border-button {
+        /* settings: change these to restyle the button */
+        --btn-fill: #fffaf7;
+        --btn-ink: #24107d;
+
+        --btn-gradient: linear-gradient(
+          90deg,
+          #8b7cf6,
+          #c06be0,
+          #f06aa8,
+          #ff9a4d
+        );
+        --btn-border: 4px;
+        --btn-focus: #24107d;
+        --dur: 300ms;
+
+        position: relative;
+        transition: transform var(--dur) ease;
+        min-height: 44px; /* big enough to tap */
+        padding: 8px 20px;
+        border: var(--btn-border) solid transparent; /* see-through, so the gradient shows here */
+        border-radius: 999px;
+        /* two layers on one element:
+            1. the fill, clipped to the padding box (inside the border)
+            2. the gradient, clipped to the border box (shows through the border) */
+        background:
+          linear-gradient(var(--btn-fill), var(--btn-fill)) padding-box,
+          var(--btn-gradient) border-box;
+        color: var(--btn-ink);
+        font: inherit; /* buttons don't use the page font unless you tell them to */
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .gradient-border-button::after {
+        content: "";
+        position: absolute;
+        inset: calc(var(--btn-border) * -1);
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--btn-gradient);
+        filter: blur(12px);
+        opacity: 0;
+        transition: opacity var(--dur) ease;
+      }
+
+      .gradient-border-button:hover,
+      .gradient-border-button:focus-visible {
+        transform: translateY(-3px);
+      }
+
+      .gradient-border-button:hover::after,
+      .gradient-border-button:focus-visible::after {
+        opacity: 0.7;
+      }
+
+      .gradient-border-button:active {
+        transform: translateY(0);
+      }
+
+      .gradient-border-button:focus-visible {
+        outline: 2px dashed var(--btn-focus);
+        outline-offset: 4px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .gradient-border-button:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <!-- type="button" stops it submitting a form if you drop it inside one. -->
+      <button type="button" class="gradient-border-button">Hover me</button>
+    </main>
+  </body>
+</html>

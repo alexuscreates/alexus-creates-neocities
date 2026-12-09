@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button transition 2: edge fill</title>
+    <meta
+      name="description"
+      content="A pill button whose light fill slides up and away to reveal a dark fill on hover and keyboard focus."
+    />
+    <!--
+      edge fill button, by alexus creates
+
+      HOW TO USE
+      1. Copy the <style> block (skip the "Page" section) into your CSS file.
+      2. Copy the <button> from <body> into your HTML.
+      3. Change the settings at the top of .edge-fill-button to restyle it.
+
+      Class names use BEM (block__element):
+        .edge-fill-button        the button (block); its ::before is the
+                                 light layer that slides away
+        .edge-fill-button__icon  the arrow that turns on hover
+      The settings are set on the button, not :root, so they can't clash
+      with variables already on your site.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------- Page (demo only, safe to delete) ---------- */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        color: #18181b;
+        background: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      /* ---------- Button ---------- */
+      .edge-fill-button {
+        /* Settings: change these to restyle the button.
+           Colour: a light and a dark tone of one hue. They swap on hover,
+           and the pair passes WCAG AA (4.5:1) both ways round. */
+        --btn-light: #b7d0ff;
+        --btn-dark: #1e40af;
+        --btn-focus: #7c3aed; /* keyboard focus ring */
+        --dur: 240ms;
+        --dur-slow: 480ms;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+        font: inherit; /* buttons don't inherit the page font by default */
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px; /* big enough to tap */
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 2px solid var(--btn-dark);
+        background-color: var(--btn-dark); /* revealed when the light layer slides away */
+        color: var(--btn-dark);
+        cursor: pointer;
+
+        /* Keeps the sliding layer inside the pill and behind the text. */
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+
+        transition: color var(--dur) var(--ease-out);
+      }
+
+      /* The light layer that slides up and out. */
+      .edge-fill-button::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-color: var(--btn-light);
+        transform: translateY(0);
+        transition: transform var(--dur-slow) var(--ease-out);
+      }
+
+      .edge-fill-button__icon {
+        display: inline-block; /* lets the arrow rotate */
+        transition: transform var(--dur) var(--ease-out);
+      }
+
+      /* Hover for mouse users, focus-visible so keyboard users see the same effect. */
+      .edge-fill-button:hover,
+      .edge-fill-button:focus-visible {
+        color: var(--btn-light);
+      }
+
+      .edge-fill-button:hover::before,
+      .edge-fill-button:focus-visible::before {
+        transform: translateY(-100%);
+      }
+
+      .edge-fill-button:hover .edge-fill-button__icon,
+      .edge-fill-button:focus-visible .edge-fill-button__icon {
+        transform: rotate(45deg);
+      }
+
+      .edge-fill-button:focus-visible {
+        outline: 2px solid var(--btn-focus);
+        outline-offset: 2px;
+      }
+
+      /* Reduced motion: no sliding or spinning. The light layer fades out
+         instead, so hover and focus are still clearly visible. */
+      @media (prefers-reduced-motion: reduce) {
+        .edge-fill-button::before {
+          transition: opacity var(--dur) linear;
+        }
+
+        .edge-fill-button:hover::before,
+        .edge-fill-button:focus-visible::before {
+          transform: none;
+          opacity: 0;
+        }
+
+        .edge-fill-button__icon {
+          transition: none;
+        }
+
+        .edge-fill-button:hover .edge-fill-button__icon,
+        .edge-fill-button:focus-visible .edge-fill-button__icon {
+          transform: none;
+        }
+      }
+
+      /* Windows High Contrast / forced colours: keep a visible border and focus ring. */
+      @media (forced-colors: active) {
+        .edge-fill-button {
+          border-color: ButtonText;
+        }
+        .edge-fill-button:focus-visible {
+          outline-color: Highlight;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <!-- type="button" stops it submitting a form if you drop it inside one.
+           The arrow is decoration, so aria-hidden keeps screen readers from
+           reading "north east arrow" after the label. -->
+      <button type="button" class="edge-fill-button">
+        Hover me
+        <span class="edge-fill-button__icon" aria-hidden="true">↗</span>
+      </button>
+    </main>
+  </body>
+</html>
