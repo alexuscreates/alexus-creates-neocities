@@ -22,17 +22,155 @@
     <script src="script.js" defer></script>
   </head>
   <body>
+    <!-- twinkling stars in the page sky, behind the window -->
+    <div class="sky" aria-hidden="true">
+      <svg
+        class="sky__star"
+        style="--x: 1.5%; --y: 20px; --speed: 2s"
+        width="12"
+        height="12"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 4%; --y: 90px; --speed: 2.6s"
+        width="8"
+        height="8"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 2%; --y: 170px; --speed: 3s"
+        width="14"
+        height="14"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 5%; --y: 240px; --speed: 2.2s"
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 1%; --y: 320px; --speed: 2.8s"
+        width="8"
+        height="8"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 3.5%; --y: 400px; --speed: 2.4s"
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 96.5%; --y: 40px; --speed: 2.4s"
+        width="14"
+        height="14"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 94%; --y: 120px; --speed: 2s"
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 97.5%; --y: 200px; --speed: 3s"
+        width="8"
+        height="8"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 95.5%; --y: 280px; --speed: 2.6s"
+        width="12"
+        height="12"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 94%; --y: 360px; --speed: 2.2s"
+        width="8"
+        height="8"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 96.5%; --y: 440px; --speed: 2.8s"
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 22%; --y: 1px; --speed: 2.6s"
+        width="9"
+        height="9"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 48%; --y: 2px; --speed: 3s"
+        width="8"
+        height="8"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+      <svg
+        class="sky__star"
+        style="--x: 76%; --y: 1px; --speed: 2.2s"
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+      >
+        <path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffff" />
+      </svg>
+    </div>
     <div class="window">
       <header class="site-header">
         <div class="titlebar site-header__title-wrap">
           <div class="site-header__container">
-            <svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 8 8" aria-hidden="true">
               <path
                 d="M3 0h2v1H4v1H3v4h1v1h1v1H3V7H2V6H1V2h1V1h1z"
                 fill="#ffffff"
               ></path>
             </svg>
-            <span class="site-header__title">alexus-creates-blog.html</span>
+            <span class="site-header__title">alexus-creates.html</span>
           </div>
           <div class="site-header__icons">
             <span class="site-header__icon">_</span>
@@ -143,7 +281,7 @@
               <h2 class="sidebar__title">creations</h2>
             </div>
             <div class="sidebar__link-grid">
-              <a href="https://github.com/alexuscreates" class="sidebar__link">
+              <a href="snippets.html" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -160,7 +298,7 @@
 
                 <span>snippets</span></a
               >
-              <a href="https://github.com/alexuscreates" class="sidebar__link">
+              <a href="tutorials.html" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -177,7 +315,7 @@
 
                 <span>tutorials</span></a
               >
-              <a href="index.html" class="sidebar__link">
+              <a href="videos.html" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -218,7 +356,7 @@
               <h2 class="sidebar__title">resources</h2>
             </div>
             <div class="sidebar__link-grid">
-              <a href="https://github.com/alexuscreates" class="sidebar__link">
+              <a href="links.html" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -235,7 +373,7 @@
 
                 <span>links</span></a
               >
-              <a href="https://github.com/alexuscreates" class="sidebar__link">
+              <a href="buttons.html" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -250,9 +388,11 @@
                   ></path>
                 </svg>
 
-                <span>buttons</span></a
+                <span>buttons</span>
+                <!-- "new" sticker: delete this span when buttons isn't new anymore -->
+                <span class="sidebar__badge">new</span></a
               >
-              <a href="https://github.com/alexuscreates" class="sidebar__link">
+              <a href="resources.html" class="sidebar__link">
                 <svg
                   width="16"
                   height="16"
@@ -431,13 +571,13 @@
                     <div class="blog__list-top">
                       <time class="blog__date" datetime="2026-12-07"
                         >12.07.2026</time
-                    >
+                      >
                       <span class="blog__tag">TAG</span>
                     </div>
                     <div class="blog__list-bottom">
                       <a href="blog.html" class="blog__post-title"
                         >[Post One Title]</a
-                    >
+                      >
                       <p>
                         Lorem ipsum dolor sit, amet consectetur adipisicing
                         elit. Reiciendis autem distinctio dolore corporis
@@ -449,13 +589,13 @@
                     <div class="blog__list-top">
                       <time class="blog__date" datetime="2026-12-07"
                         >12.07.2026</time
-                    >
+                      >
                       <span class="blog__tag">TAG</span>
                     </div>
                     <div class="blog__list-bottom">
                       <a href="blog.html" class="blog__post-title"
                         >[Post One Title]</a
-                    >
+                      >
                       <p>
                         Lorem ipsum dolor sit, amet consectetur adipisicing
                         elit. Reiciendis autem distinctio dolore corporis
@@ -467,13 +607,13 @@
                     <div class="blog__list-top">
                       <time class="blog__date" datetime="2026-12-07"
                         >12.07.2026</time
-                    >
+                      >
                       <span class="blog__tag">TAG</span>
                     </div>
                     <div class="blog__list-bottom">
                       <a href="blog.html" class="blog__post-title"
                         >[Post One Title]</a
-                    >
+                      >
                       <p>
                         Lorem ipsum dolor sit, amet consectetur adipisicing
                         elit. Reiciendis autem distinctio dolore corporis
@@ -512,14 +652,10 @@
                 <p class="snippets__status" aria-live="polite"></p>
 
                 <div class="snippets__cta">
-                  <button
-                    type="button"
-                    class="button"
-                    data-copy="snippet-hero"
-                  >
+                  <button type="button" class="button" data-copy="snippet-hero">
                     copy
                   </button>
-                  <a href="blog.html" class="blog__more">more snippets →</a>
+                  <a href="snippets.html" class="blog__more">more snippets →</a>
                 </div>
               </div>
             </div>
@@ -530,25 +666,33 @@
               <div class="tutorials__body window-element">
                 <ul class="tutorials__list">
                   <li class="tutorials__list-item">
-                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                    <a
+                      href="tutorials.html"
+                      class="tutorials__post-title underlined-link"
                       >[HTML tutorial]</a
                     >
                     <p>[beginner, 25 minutes]</p>
                   </li>
                   <li class="tutorials__list-item">
-                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                    <a
+                      href="tutorials.html"
+                      class="tutorials__post-title underlined-link"
                       >[CSS tutorial]</a
                     >
                     <p>[beginner, 10 minutes]</p>
                   </li>
                   <li class="tutorials__list-item">
-                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                    <a
+                      href="tutorials.html"
+                      class="tutorials__post-title underlined-link"
                       >[Javascript tutorial]</a
                     >
                     <p>[intermediate, 45 minutes]</p>
                   </li>
                   <li class="tutorials__list-item">
-                    <a href="tutorials.html" class="tutorials__post-title underlined-link"
+                    <a
+                      href="tutorials.html"
+                      class="tutorials__post-title underlined-link"
                       >[Javascript tutorial]</a
                     >
                     <p>[intermediate, 30 minutes]</p>

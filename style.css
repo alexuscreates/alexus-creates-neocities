@@ -18,6 +18,21 @@ body {
   color: var(--text);
 }
 
+/* sky stars: each one sets --x, --y and --speed in the HTML */
+.sky {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 30rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky__star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  animation: twinkle var(--speed) steps(2) infinite;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -51,6 +66,7 @@ h2 {
 }
 
 .window {
+  position: relative; /* sits on top of the sky stars */
   display: flex;
   flex-direction: column;
   max-width: var(--window-max-width);
@@ -215,6 +231,7 @@ textarea {
   border: var(--border-thin) outset var(--bevel-light);
   font-size: var(--size-tile-label);
   min-height: var(--tile-height);
+  position: relative; /* lets the "new" badge sit in the corner */
 }
 
 .sidebar__link:focus-visible,
@@ -227,6 +244,37 @@ textarea {
   color: var(--text-strong);
   height: var(--tile-icon);
   width: var(--tile-icon);
+}
+
+/* "new" sticker in the top-right corner of a sidebar tile */
+.sidebar__badge {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  padding: 0 var(--space-1);
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  line-height: 1;
+  color: var(--link-hover-text);
+  background-color: var(--link-hover-bg);
+  border: var(--border-thin) solid var(--blinkie-border);
+  box-shadow: 2px 2px 0 var(--blinkie-border);
+  transform: rotate(8deg);
+  animation: badge-blink 1.2s steps(1) infinite;
+}
+
+/* swaps pink for yellow, like the blinkies */
+@keyframes badge-blink {
+  50% {
+    background-color: var(--blinkie-yellow);
+    color: var(--blinkie-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar__badge {
+    animation: none;
+  }
 }
 
 .sidebar__blinkies {
@@ -289,6 +337,7 @@ textarea {
 }
 .hero__heading {
   text-align: center;
+  padding-bottom: var(--space-6);
 }
 .hero__title {
   font-family: var(--font-pixel);
@@ -407,12 +456,14 @@ textarea {
   font-size: var(--size-window-title);
 }
 
-.blog__tag {
+.blog__tag,
+.snippets__tag {
   border: var(--border-thick) solid var(--border);
   background-color: var(--panel);
   padding: var(--space-1) var(--space-2);
   font-size: var(--size-body);
 }
+
 .blog__post-title,
 .blog__more {
   font-size: var(--size-window-title);
@@ -434,6 +485,10 @@ textarea {
 /* snippets  */
 /* /////////////////////////////////////////////////// */
 
+.snippets__tag {
+  font-family: var(--font-pixel);
+  cursor: pointer;
+}
 .snippets__label {
   font-size: var(--size-window-title);
 }
@@ -584,6 +639,71 @@ textarea {
   left: -9999px;
 }
 /* /////////////////////////////////////////////////// */
+/* buttons page  */
+/* /////////////////////////////////////////////////// */
+
+.button-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+.buttons-page__how-to-list {
+  list-style-type: decimal;
+  padding-inline: var(--space-4);
+}
+
+/* my-buttons.exe: live previews + downloads */
+.buttons-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.button-showcase__intro {
+  line-height: var(--line-body);
+  margin-bottom: var(--space-4);
+}
+
+.button-showcase__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-4);
+}
+
+.button-showcase__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* the iframe shows the download file itself, centered on a white stage */
+.button-showcase__preview {
+  width: 100%;
+  height: 9rem;
+  border: var(--border-thin) inset var(--bevel-light);
+  background-color: var(--bevel-light);
+}
+
+.button-showcase__name {
+  color: var(--heading-accent);
+  font-size: var(--size-body);
+}
+
+/* .button gives the pink look; this lines up the icon and text */
+.button-showcase__download {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.button-showcase__icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+/* /////////////////////////////////////////////////// */
 /* palette  */
 /* /////////////////////////////////////////////////// */
 
@@ -660,7 +780,8 @@ textarea {
 
 /* required by your accessibility rules: stop the twinkle for people who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
-  .hero__star {
+  .hero__star,
+  .sky__star {
     animation: none;
   }
 }
